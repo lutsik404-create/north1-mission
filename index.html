@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NORTH-1 // СВЯТИЙ МИКОЛАЙ (SECTOR 60169)</title>
+    <title>NORTH-1 // OP-0612 (SECTOR 60169)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,7 +212,7 @@
             <div class="flex items-center justify-between border-b border-emerald-500/20 pb-1.5 mb-1.5 text-[10px]">
                 <div class="flex items-center gap-1.5">
                     <span id="statusDot" class="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse inline-block"></span>
-                    <span id="channelStatusText" class="text-amber-400 font-bold tracking-wider">SECTOR 60169 // NORTH-1</span>
+                    <span id="channelStatusText" class="text-amber-400 font-bold tracking-wider">SECTOR 60169 // OP-0612</span>
                 </div>
                 <div class="flex items-center gap-1.5">
                     <button onclick="openHelpModal()" class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/60 text-amber-300 font-bold hover:bg-amber-500/30 transition">
@@ -226,14 +226,14 @@
 
             <div class="flex items-center justify-between gap-2">
                 <div>
-                    <div class="text-[9px] text-emerald-400/70 uppercase tracking-widest">СПЕЦВІДДІЛ «6 ГРУДНЯ»</div>
+                    <div class="text-[9px] text-emerald-400/70 uppercase tracking-widest">ПІВНІЧНИЙ КУР'ЄР // БІЛИЙ КОД</div>
                     <h1 class="font-orbitron font-black text-sm sm:text-base text-glow tracking-wider text-white">
-                        NORTH-1 <span id="titleAccent" class="text-[#00ff88]">// OPS-26</span>
+                        NORTH-1 <span id="titleAccent" class="text-[#00ff88]">// LINK</span>
                     </h1>
                 </div>
 
                 <div class="text-right bg-black/70 border border-emerald-500/35 rounded-lg px-2.5 py-1">
-                    <div id="timerSubtitle" class="text-[8px] text-amber-400/80 uppercase tracking-widest">ТАЙМЕР МІСІЇ</div>
+                    <div id="timerSubtitle" class="text-[8px] text-amber-400/80 uppercase tracking-widest">ДО ЗАКРИТТЯ КОРИДОРУ</div>
                     <div id="timerDisplay" class="font-orbitron font-bold text-base sm:text-lg text-amber-400 text-glow-amber tracking-widest">
                         30:00
                     </div>
@@ -258,16 +258,16 @@
             <section id="screen-intro" class="cyber-card rounded-xl p-4 flex flex-col justify-between">
                 <div>
                     <div class="inline-block px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/50 text-amber-300 text-[10px] font-bold mb-2">
-                        🎅 КАНАЛ ЗВ'ЯЗКУ: NORTH-1 (СВЯТИЙ МИКОЛАЙ)
+                        📡 PRIORITY SIGNAL // ПІВНІЧНИЙ КУР'ЄР
                     </div>
                     <h2 class="font-orbitron text-base sm:text-lg font-bold text-white mb-2">
-                        УВАГА, АГЕНТЕ МЕЛАНІЯ!
+                        ОПЕРАТИВНИКУ МЕЛАНІЯ!
                     </h2>
                     <p class="text-xs text-emerald-100/90 leading-relaxed mb-2.5">
-                        Зафіксовано витік даних у <span class="text-amber-400 font-bold">Секторі 60169</span>. На зв'язок достроково вийшов командир спецвідділу «6 грудня» — <strong>NORTH-1 (Святий Миколай)</strong>.
+                        Ворожі РЕБ-групи перекрили повітряний коридор у <span class="text-amber-400 font-bold">Секторі 60169</span>. Об'єкт <strong>«NORTH-1»</strong> (протокол <strong>Білий Код</strong>) заблокований на підході до точки скидання напередодні <strong>06.12</strong>.
                     </p>
                     <p class="text-xs text-emerald-100/90 leading-relaxed mb-3">
-                        Твоє завдання: зачистити сліди, зібрати перехоплені модулі по будинку й у твоєму <strong>Toyota Prius</strong>, та забрати головний спецвантаж до дня народження.
+                        Твоє завдання — зачистити сліди в секторі, зібрати координати, налаштувати мобільний ретранслятор і забрати скинутий вантаж.
                     </p>
                 </div>
                 <button onclick="startMission()" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs sm:text-sm cursor-pointer">
@@ -280,10 +280,10 @@
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 1 / 9</span>
-                        <span class="text-[10px] text-amber-400 font-bold">[АВТОРИЗАЦІЯ АГЕНТА]</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[АВТОРИЗАЦІЯ ДОПУСКУ]</span>
                     </div>
                     <h2 class="font-orbitron text-sm sm:text-base font-bold text-white mb-1.5">
-                        ПІДТВЕРДЖЕННЯ ОСОБИ
+                        ВЕРИФІКАЦІЯ ОПЕРАТИВНИКА
                     </h2>
                     <div class="bg-black/65 border border-emerald-500/30 rounded-lg p-3 mb-2">
                         <div class="text-[10px] text-amber-400 font-bold mb-1" id="qCounter">ПИТАННЯ 1 ІЗ 3</div>
@@ -299,16 +299,16 @@
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 2 / 9</span>
-                        <span class="text-[10px] text-amber-400 font-bold">[СХРОН У ВБИРАЛЬНІ]</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[ТАЄМНА ЗАКЛАДКА]</span>
                     </div>
                     <h2 class="font-orbitron text-sm sm:text-base font-bold text-white mb-2">
-                        КЛЮЧ ДОСТУПУ ДО АРХІВУ
+                        КЛЮЧ ШИФРУВАННЯ ПЕРШОГО РІВНЯ
                     </h2>
                     <p class="text-xs text-emerald-100/90 leading-relaxed mb-2.5">
-                        Перед виходом зі зв'язку зв'язковий залишив 3-значний ключ у місці, де <strong>секрети намотуються шар за шаром</strong> (перевір санітарний вузол).
+                        Перед втратою зв'язку <strong>Північний Кур'єр</strong> залишив 3-значний код у санітарному вузлі — там, де <strong>секрети намотуються шар за шаром</strong>.
                     </p>
                     <p class="text-[11px] text-amber-300/90 mb-3">
-                        Знайди цифри всередині циліндра та введи для валідації в системі:
+                        Перевір порожнину всередині рулона та введи знайдені цифри для валідації:
                     </p>
                 </div>
 
@@ -326,18 +326,18 @@
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 3 / 9</span>
-                        <span class="text-[10px] text-amber-400 font-bold">[SURFACE PRO 4]</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[ПОЛЬОВИЙ ПЛАНШЕТ]</span>
                     </div>
                     <div class="bg-amber-500/10 border border-amber-400/50 rounded-lg p-2 mb-2 text-[11px] text-amber-200 leading-snug">
-                        <strong>УВАГА:</strong> Вороги намагалися вкрасти дані з планшета <strong>Surface Pro 4</strong>, але не встигли й скинули архів у <strong>Кошик</strong>!
+                        <strong>ІНЦИДЕНТ:</strong> Противник намагався вкрасти перехоплені файли з <strong>Surface Pro 4</strong>, але не встиг і скинув архів у <strong>Кошик</strong>!
                     </div>
                     <p class="text-xs text-emerald-100/90 leading-relaxed mb-2.5">
-                        Віднови архів із Кошика на Surface Pro 4, відкрий його тим самим паролем (<strong id="hintPwdSpan">427</strong>), прослухай аудіо з <strong>азбукою Морзе</strong> за допомогою таблиці всередині та введи розшифроване слово:
+                        Віднови архів із Кошика на Surface Pro 4, відкрий його тим самим ключем (<strong id="hintPwdSpan">427</strong>), розшифруй аудіосигнал <strong>азбуки Морзе</strong> за таблицею всередині та введи кодове слово:
                     </p>
                 </div>
 
                 <form onsubmit="verifyMorseCode(event)" class="space-y-2">
-                    <input type="text" id="morseCodeInput" autocomplete="off" placeholder="СЛОВО З МОРЗЕ..." class="spy-input w-full px-3 py-2.5 rounded-lg text-center font-orbitron text-lg tracking-widest uppercase">
+                    <input type="text" id="morseCodeInput" autocomplete="off" placeholder="КОДОВЕ СЛОВО..." class="spy-input w-full px-3 py-2.5 rounded-lg text-center font-orbitron text-lg tracking-widest uppercase">
                     <div id="stage3Feedback" class="hidden text-center text-[11px] font-bold py-1.5 px-2 rounded-lg"></div>
                     <button type="submit" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
                         📡 ПІДТВЕРДИТИ ДЕШИФРУВАННЯ
@@ -353,7 +353,7 @@
                         <span class="text-[10px] text-amber-400 font-bold">[МАТРИЦЯ КАНАЛІВ]</span>
                     </div>
                     <p class="text-[11px] text-emerald-100/90 leading-snug mb-2">
-                        У рюкзаку (<strong>BAG</strong>) лежать нарізані фрагменти схеми. Склади пазл із 16 квадратів і вистав тумблери точно за схемою:
+                        У польовому рюкзаку (<strong>BAG</strong>) лежать 16 фрагментів схеми зв'язку. Склади пазл і вистав тумблери точно за схемою:
                     </p>
 
                     <div class="grid grid-cols-2 gap-2 mb-2">
@@ -404,17 +404,17 @@
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 5 / 9</span>
-                        <span class="text-[10px] text-amber-400 font-bold">[ПОШУК СИГНАЛУ]</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[ПОШУК ВУЗЛА]</span>
                     </div>
                     <h2 class="font-orbitron text-sm sm:text-base font-bold text-white mb-2">
                         ПОШУК РЕТРАНСЛЯТОРА
                     </h2>
                     <p class="text-xs text-emerald-100/90 leading-relaxed mb-3">
-                        Канали синхронізовано, але сигнал слабкий. Оглянь кімнати першого поверху — <strong>знайди прихований ретранслятор</strong> у приміщенні!
+                        Матрицю активовано, але несуча частота нестабільна. Оглянь перший поверх — <strong>знайди прихований ретранслятор</strong> у приміщенні!
                     </p>
                     <div class="bg-black/65 border border-emerald-500/30 rounded-lg p-3 text-center">
                         <div class="text-[11px] text-emerald-400 animate-pulse font-bold mb-1">📡 СКАНУВАННЯ ПЕРИМЕТРА...</div>
-                        <div class="text-[10px] text-emerald-200/70">Перевір вітальню, кухню та полиці</div>
+                        <div class="text-[10px] text-emerald-200/70">Перевір вітальню, кухню та ніші</div>
                     </div>
                 </div>
                 <button onclick="manualRelayFail()" class="w-full py-2.5 rounded-xl border border-emerald-500/40 text-emerald-300 text-xs hover:bg-emerald-500/10">
@@ -433,12 +433,12 @@
                         РАДІОПЕЛЕНГ ЧЕРЕЗ WI-FI
                     </h2>
                     <p class="text-xs text-emerald-100/90 leading-relaxed mb-2.5">
-                        Сирену заглушено! Тепер запеленгуй точку евакуації спорядження:
+                        Тривогу придушено! Аварійний маяк <strong>NORTH-1</strong> вийшов в ефір на короткій дистанції:
                     </p>
                     <div class="bg-black/70 border border-amber-400/40 rounded-lg p-2.5 text-[11px] text-amber-200 space-y-1">
                         <div>1. Відкрий <strong>Налаштування $\rightarrow$ Wi-Fi</strong> на своєму телефоні.</div>
-                        <div>2. Знайди серед доступних мереж маяк з <strong>азимутом</strong> у назві.</div>
-                        <div>3. Відкрий додаток <strong>Компас</strong>, стань на кухні за вказаним азимутом і оглянь висоту!</div>
+                        <div>2. Знайди серед доступних мереж точку з <strong>азимутом</strong> у назві.</div>
+                        <div>3. Відкрий додаток <strong>Компас</strong>, стань на кухні за вказаним азимутом і перевір верхній ярус!</div>
                     </div>
                 </div>
                 <button onclick="goToStage(7)" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
@@ -446,21 +446,21 @@
                 </button>
             </section>
 
-            <!-- ЕТАП 7: ДЗВІНОК ВІД NORTH-1 (СВЯТИЙ МИКОЛАЙ) + ТЕМРЯВА В РЮКЗАКУ -->
+            <!-- ЕТАП 7: ДЗВІНОК ВІД NORTH-1 + ТЕМРЯВА В РЮКЗАКУ -->
             <section id="screen-stage-7" class="hidden cyber-card rounded-xl p-4 flex flex-col justify-between">
                 <!-- Вхідний виклик -->
                 <div id="nikolaiIncomingBox" class="my-auto text-center py-2">
                     <div class="w-16 h-16 mx-auto mb-2.5 rounded-full bg-emerald-500/20 border-2 border-[#00ff88] flex items-center justify-center text-3xl shadow-[0_0_25px_rgba(0,255,136,0.4)]">
-                        🎅
+                        📡
                     </div>
                     <div class="text-[10px] text-amber-400 uppercase tracking-widest font-bold mb-0.5 animate-pulse">
-                        ВХІДНИЙ ВИКЛИК ПО ЗАХИЩЕНІЙ ЛІНІЇ...
+                        ВХІДНИЙ ВИКЛИК ПО ЗАХИЩЕНОМУ КАНАЛУ...
                     </div>
                     <h2 class="font-orbitron text-lg font-black text-white text-glow mb-0.5">
-                        NORTH-1 // СВ. МИКОЛАЙ
+                        ОБ'ЄКТ: NORTH-1
                     </h2>
                     <div class="text-[10px] text-emerald-300/80 mb-5">
-                        Командир спецвідділу «6 грудня» • Позивний: Чудотворець
+                        Позивний: Північний Кур'єр • Білий Код // 06.12
                     </div>
                     <button onclick="answerNikolaiCall()" class="call-ring-btn w-full py-3.5 rounded-full bg-[#00ff88] text-black font-orbitron font-black text-xs sm:text-sm tracking-wider cursor-pointer">
                         📞 ПІДНЯТИ СЛУХАВКУ
@@ -471,16 +471,16 @@
                 <div id="nikolaiDialogueBox" class="hidden flex-1 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-2 border-b border-emerald-500/30 pb-2 mb-2">
-                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-[#00ff88] flex items-center justify-center text-base">🎅</div>
+                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-[#00ff88] flex items-center justify-center text-base">📡</div>
                             <div>
-                                <div class="font-orbitron font-bold text-xs text-white">NORTH-1 (Святий Миколай)</div>
-                                <div class="text-[9px] text-[#00ff88]">● У мережі // Спецвідділ «6 грудня»</div>
+                                <div class="font-orbitron font-bold text-xs text-white">NORTH-1 // ПІВНІЧНИЙ КУР'ЄР</div>
+                                <div class="text-[9px] text-[#00ff88]">● Прямий супутниковий канал</div>
                             </div>
                         </div>
 
                         <div id="nikolaiChatMessages" class="space-y-2 text-[11px] leading-snug">
                             <div class="bg-black/75 border border-emerald-500/35 rounded-xl rounded-tl-none p-2.5 text-emerald-100">
-                                «На зв'язку <strong>NORTH-1</strong> — так, це Святий Миколай! Мій офіційний вихід 6 грудня, але заради твого 26-річчя я підключився раніше. Як там обстановка?»
+                                «На зв'язку <strong>NORTH-1</strong>. Мене затиснули на північному рубежі напередодні коридору 06.12. Ти вже на точці? Як обстановка?»
                             </div>
                         </div>
                     </div>
@@ -493,22 +493,22 @@
                 </div>
             </section>
 
-            <!-- ЕТАП 8: TOYOTA PRIUS + FM-ЧАСТОТА (104.8 MHz) -->
+            <!-- ЕТАП 8: АВТО + FM-ЧАСТОТА (104.8 MHz) -->
             <section id="screen-stage-8" class="hidden cyber-card rounded-xl p-3.5 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 8 / 9</span>
-                        <span class="text-[10px] text-amber-400 font-bold">[ШИФРУВАЛЬНИК // PRIUS]</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[ШИФРУВАЛЬНИК // FM]</span>
                     </div>
 
                     <!-- Крок 8А: Питання про авто -->
                     <div id="priusStep1">
                         <h2 class="font-orbitron text-sm font-bold text-white mb-2">АКТИВАЦІЯ ШИФРУВАЛЬНИКА</h2>
                         <p class="text-xs text-emerald-100/90 leading-relaxed mb-4">
-                            Чудово, це <strong>шифрувальник до ретранслятора</strong>! Його потрібно налаштувати з об'єкта, в якому є потужні FM-модулі. Можливо, у тебе є авто?
+                            Чудово, це <strong>шифрувальник до ретранслятора</strong>. Його потрібно налаштувати з мобільного об'єкта, обладнаного штатним FM-модулем і бортовим живленням. Можливо, у тебе є авто?
                         </p>
                         <button onclick="priusConfirmCar()" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
-                            🚗 ТАК, У МЕНЕ Є TOYOTA PRIUS!
+                            🚗 ТАК, ТРАНСПОРТ Є
                         </button>
                     </div>
 
@@ -516,7 +516,7 @@
                     <div id="priusStep2" class="hidden">
                         <h2 class="font-orbitron text-sm font-bold text-white mb-2">ПІДКЛЮЧЕННЯ ДО БОРТУ</h2>
                         <p class="text-xs text-emerald-100/90 leading-relaxed mb-4">
-                            Чудово! Вийди на парковку і встав шифрувальник (флешку) в авто — сподіваюсь, у твоєму Prius є сучасне обладнання з <strong>USB-виходами</strong>, щоб запустити програму!
+                            Чудово! Вийди до машини і встав шифрувальник в авто — сподіваюсь, у твоєму автомобілі є сучасне обладнання з <strong>USB-виходами</strong>, щоб запустити програму!
                         </p>
                         <button onclick="priusUsbInserted()" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
                             🔌 ВСЕ ГОТОВО, ФЛЕШКА НА МІСЦІ
@@ -526,7 +526,7 @@
                     <!-- Крок 8В: Тюнер частоти -->
                     <div id="priusStep3" class="hidden">
                         <p class="text-[11px] text-emerald-100/90 leading-snug mb-2">
-                            Запусти трек із флешки в машині, послухай <strong>частоту на репіті</strong> та вистав її на тюнері нижче:
+                            Запусти трек із носія на бортовій системі, прослухай <strong>робочу частоту на репіті</strong> та вистав її на тюнері нижче:
                         </p>
                         <div class="bg-black/80 border border-emerald-500/35 rounded-lg p-2.5 mb-2">
                             <div class="flex items-baseline justify-between mb-1">
@@ -548,7 +548,7 @@
                 </div>
             </section>
 
-            <!-- ЕТАП 9: СМС ВІД МИКОЛАЯ + ФІНАЛЬНИЙ КЕЙС НА 2 ПОВЕРСІ -->
+            <!-- ЕТАП 9: СМС ВІД NORTH-1 + КОРОБКА В РОБОЧІЙ ЗОНІ НА 2 ПОВЕРСІ (БЕЗ КОДУ І СПОЙЛЕРІВ) -->
             <section id="screen-stage-9" class="hidden cyber-card rounded-xl p-3.5 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
@@ -556,10 +556,10 @@
                         <span class="text-[10px] text-[#00ff88] font-bold">[SMS ОТРИМАНО]</span>
                     </div>
 
-                    <!-- Вхідне СМС від Святого Миколая -->
+                    <!-- Вхідне СМС від NORTH-1 -->
                     <div class="bg-emerald-950/60 border border-[#00ff88]/60 rounded-lg p-2.5 mb-2">
                         <div class="flex items-center justify-between text-[9px] text-[#00ff88] font-bold mb-0.5">
-                            <span>📩 SMS: NORTH-1 (СВЯТИЙ МИКОЛАЙ)</span>
+                            <span>📩 SMS: NORTH-1 [ПІВНІЧНИЙ КУР'ЄР]</span>
                             <span>ЩОЙНО</span>
                         </div>
                         <p class="text-[11px] text-white leading-snug">
@@ -567,22 +567,18 @@
                         </p>
                     </div>
 
-                    <!-- Координати головного комп'ютера -->
-                    <div class="bg-black/80 border border-amber-400/60 rounded-lg p-2.5 mb-2">
-                        <div class="text-[9px] text-amber-400 uppercase font-bold mb-0.5">📍 ГОЛОВНИЙ СПЕЦВАНТАЖ:</div>
-                        <p id="finalHidingSpotText" class="text-[11px] text-emerald-100 leading-snug">
-                            Знайди головний комп'ютер <strong>під ліжком у районі робочої зони на другому поверсі</strong> — він у коробці! Знешкоджувати не треба, бо це ж новий <strong>iPhone 18 Pro Max</strong>! Введи код із коробки нижче:
+                    <!-- Координати головного комп'ютера в робочій зоні на 2 поверсі -->
+                    <div class="bg-black/80 border border-amber-400/60 rounded-lg p-3 mb-2">
+                        <div class="text-[9px] text-amber-400 uppercase font-bold mb-1">📍 ГОЛОВНИЙ КОМП'ЮТЕР ЗВ'ЯЗКУ:</div>
+                        <p id="finalHidingSpotText" class="text-xs text-emerald-100 leading-relaxed">
+                            Коридор відкрито! Твій поточний термінал не підтримує протокол <strong>NORTH-1</strong>. Знайди <strong>головний комп'ютер на другому поверсі в робочій зоні</strong> — він лежить у коробці. Забери спецвантаж та підтвердь завершення місії!
                         </p>
                     </div>
                 </div>
 
-                <form onsubmit="verifyFinalCode(event)" class="space-y-1.5">
-                    <input type="text" id="finalCodeInput" autocomplete="off" placeholder="КОД АРТЕФАКТУ..." class="spy-input w-full px-3 py-2 rounded-lg text-center font-orbitron text-base tracking-widest uppercase">
-                    <div id="stage9Feedback" class="hidden text-center text-[11px] font-bold py-1 px-2 rounded-lg"></div>
-                    <button type="submit" class="spy-btn w-full py-2.5 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
-                        🏆 АКТИВУВАТИ IPHONE 18 PRO MAX
-                    </button>
-                </form>
+                <button onclick="completeFinalMission()" class="spy-btn w-full py-3.5 rounded-xl font-orbitron font-bold text-xs sm:text-sm cursor-pointer">
+                    📦 ВАНТАЖ ЗАБРАНО / ЗАВЕРШИТИ МІСІЮ
+                </button>
             </section>
 
             <!-- ЕКРАН ПЕРЕМОГИ -->
@@ -592,19 +588,19 @@
                         👑
                     </div>
                     <div class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-[#00ff88] text-[10px] font-bold mb-1.5">
-                        З ДНЕМ НАРОДЖЕННЯ ТА СВ. МИКОЛАЄМ!
+                        ЕКСТРАКЦІЯ УСПІШНА // З ДНЕМ НАРОДЖЕННЯ!
                     </div>
                     <h2 class="font-orbitron text-lg font-black text-white text-glow mb-1.5">
                         МІСІЮ ВИКОНАНО НА 100%!
                     </h2>
                     <p class="text-[11px] text-emerald-100/90 leading-snug mb-2.5">
-                        Сектор 60169 захищено, <strong>NORTH-1 (Святий Миколай)</strong> передає вітання, а «додаткове обладнання» з підлокітника Prius — це якраз захист для твого новенького <strong>iPhone 18 Pro Max</strong>!
+                        Сектор 60169 зачищено, <strong>Північний Кур'єр «NORTH-1» (Святий Миколай)</strong> успішно вийшов на рубіж 06.12, а спорядження з підлокітника — це захист для твого нового <strong>iPhone 18 Pro Max</strong>!
                     </p>
                     <div class="bg-black/75 border border-amber-400/40 rounded-lg p-2.5 text-left text-[10px] space-y-1">
-                        <div class="text-amber-400 font-orbitron font-bold">⚡ ТТХ НОВОГО ДЕВАЙСА:</div>
-                        <div class="text-emerald-100">• <strong>Оптичний зум 8x</strong> — для найскладніших шифрів</div>
-                        <div class="text-emerald-100">• <strong>Камери 48 МП + LiDAR</strong> — ідеальні фото будь-де</div>
-                        <div class="text-emerald-100">• <strong>Максимальна батарея</strong> — на всі майбутні пригоди</div>
+                        <div class="text-amber-400 font-orbitron font-bold">⚡ ТТХ НОВОГО ТЕРМІНАЛУ:</div>
+                        <div class="text-emerald-100">• <strong>Оптичний зум 8x</strong> — для розвідки на будь-якій дистанції</div>
+                        <div class="text-emerald-100">• <strong>Камери 48 МП + LiDAR</strong> — бездоганна зйомка вночі та вдень</div>
+                        <div class="text-emerald-100">• <strong>Максимальна автономність</strong> — на всі майбутні пригоди в 26</div>
                     </div>
                 </div>
                 <button onclick="resetFullGame()" class="text-[10px] text-emerald-400/60 hover:text-emerald-300 underline mt-2">
@@ -616,7 +612,7 @@
 
         <!-- НИЖНІЙ КОЛОНТИТУЛ + ADMIN -->
         <footer class="flex items-center justify-between text-[9px] text-emerald-500/50 shrink-0">
-            <div>NORTH-1 // SECTOR 60169</div>
+            <div>OP-0612 // БІЛИЙ КОД</div>
             <button onclick="openAdminModal()" class="px-2 py-0.5 rounded border border-emerald-500/25 hover:border-emerald-500/60 hover:text-emerald-300 transition">
                 [⚙ ADMIN]
             </button>
@@ -636,7 +632,7 @@
             </div>
 
             <h3 class="font-orbitron text-base font-black text-white text-glow-red mb-1.5">
-                ПО ТЕБЕ ВЖЕ ВИЇХАЛИ!
+                ГРУПА ПЕРЕХОПЛЕННЯ ВЖЕ В ДОРОЗІ!
             </h3>
 
             <p class="text-xs text-rose-100 leading-snug mb-2.5">
@@ -659,7 +655,7 @@
         </div>
     </div>
 
-    <!-- МОДАЛЬНЕ ВІКНО: «ГЕТЬ НЕ ПОНЯВ» (ПІДКАЗКА ДЛЯ ПОТОЧНОГО ЕТАПУ) -->
+    <!-- МОДАЛЬНЕ ВІКНО: «ГЕТЬ НЕ ПОНЯВ» -->
     <div id="helpModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
         <div class="cyber-card rounded-xl w-full max-w-md p-4 border-amber-400">
             <div class="flex items-center justify-between border-b border-amber-400/30 pb-2 mb-3">
@@ -697,16 +693,12 @@
                     <input type="number" min="5" max="120" id="adminAmbushDelay" class="spy-input w-full px-2.5 py-1.5 rounded font-bold">
                 </div>
                 <div>
-                    <label class="block text-amber-300 font-bold mb-0.5">Частота в Toyota Prius, MHz (Етап 8):</label>
+                    <label class="block text-amber-300 font-bold mb-0.5">Частота в авто, MHz (Етап 8):</label>
                     <input type="number" step="0.1" min="87.5" max="108.0" id="adminFreq" class="spy-input w-full px-2.5 py-1.5 rounded font-bold">
                 </div>
                 <div>
-                    <label class="block text-amber-300 font-bold mb-0.5">Текст координат схованки iPhone (Етап 9):</label>
-                    <textarea id="adminHidingSpot" rows="2" class="spy-input w-full px-2.5 py-1.5 rounded"></textarea>
-                </div>
-                <div>
-                    <label class="block text-amber-300 font-bold mb-0.5">Фінальний код із коробки iPhone (Етап 9):</label>
-                    <input type="text" id="adminFinalCode" class="spy-input w-full px-2.5 py-1.5 rounded font-bold uppercase">
+                    <label class="block text-amber-300 font-bold mb-0.5">Текст координат фінальної коробки (Етап 9):</label>
+                    <textarea id="adminHidingSpot" rows="3" class="spy-input w-full px-2.5 py-1.5 rounded"></textarea>
                 </div>
             </div>
 
@@ -727,24 +719,23 @@
             morseCode: 'BAG',
             ambushDelaySec: 25,
             targetFreq: 104.8,
-            hidingSpot: 'Знайди головний комп\'ютер під ліжком у районі робочої зони на другому поверсі — він у коробці! Знешкоджувати не треба, бо це ж новий iPhone 18 Pro Max! Введи код із коробки нижче:',
-            finalCode: '18PRO'
+            hidingSpot: 'Коридор відкрито! Твій поточний термінал не підтримує протокол NORTH-1. Знайди головний комп\'ютер на другому поверсі в робочій зоні — він лежить у коробці. Забери спецвантаж та підтвердь завершення місії!'
         };
 
         const STAGE1_QUESTIONS = [
             {
-                q: "Скільки років виповнюється головному оперативнику в Секторі 60169?",
+                q: "Підтвердь рівень допуску оперативника (вік за досьє):",
                 options: ["24 роки", "26 років", "28 років"],
                 correctIndex: 1
             },
             {
-                q: "Головне правило елітного агента під прикриттям?",
-                options: ["Стелс-режим без виявлення", "Йти напролом зі шумом", "Увімкнути всі прожектори"],
+                q: "Протокол поведінки при виявленні периметра:",
+                options: ["Повний стелс", "Штурм у лоб", "Ігнорувати тривогу"],
                 correctIndex: 0
             },
             {
-                q: "Хто керує цією спецоперацією під позивним NORTH-1?",
-                options: ["Невідомий хакер", "Святий Миколай (Спецвідділ «6 грудня»)", "Сусід зверху"],
+                q: "Дата планового відкриття північного коридору NORTH-1:",
+                options: ["31 жовтня", "6 грудня", "1 січня"],
                 correctIndex: 1
             }
         ];
@@ -811,7 +802,6 @@
             setTimeout(() => playTone(130, 0.2, 'sawtooth', 0.11), 150);
         }
 
-        // Безперервна сирена на весь час червоної тривоги
         function startContinuousSiren() {
             stopContinuousSiren();
             const beep = () => {
@@ -889,7 +879,7 @@
                 updateHUD(stageNum, `АКТИВНИЙ ЕТАП ${stageNum} З 9`);
             } else if (stageNum === 10) {
                 document.getElementById('screen-victory').classList.remove('hidden');
-                updateHUD(9, 'МІСІЮ ЗАВЕРШЕНО');
+                updateHUD(9, 'ЕКСТРАКЦІЮ ЗАВЕРШЕНО');
                 launchConfetti();
             }
 
@@ -980,7 +970,7 @@
 
             if (val === settings.tubeCode.toUpperCase()) {
                 playSuccess();
-                fb.textContent = '✅ КЛЮЧ ВАЛІДОВАНО! ЗАПАМ’ЯТАЙ ЙОГО ДЛЯ АРХІВУ...';
+                fb.textContent = '✅ КЛЮЧ ВАЛІДОВАНО! ВИКОРИСТАЙ ЙОГО ДЛЯ АРХІВУ...';
                 fb.classList.add('bg-emerald-500/20', 'text-[#00ff88]');
                 setTimeout(() => goToStage(3), 800);
             } else {
@@ -1065,7 +1055,7 @@
             ambushTriggered = true;
             isAlertActive = true;
             savedNormalSeconds = Math.max(totalSeconds, 15 * 60);
-            totalSeconds = 60; // 60 секунд на те, щоб покласти 500 г на ваги!
+            totalSeconds = 60;
             updateTimerDisplay();
 
             document.body.classList.add('alert-mode');
@@ -1088,10 +1078,10 @@
 
             document.body.classList.remove('alert-mode');
             document.getElementById('statusDot').className = 'w-2 h-2 rounded-full bg-[#00ff88] animate-pulse inline-block';
-            document.getElementById('channelStatusText').textContent = 'SECTOR 60169 // NORTH-1';
+            document.getElementById('channelStatusText').textContent = 'SECTOR 60169 // OP-0612';
             document.getElementById('channelStatusText').className = 'text-amber-400 font-bold tracking-wider';
             document.getElementById('titleAccent').className = 'text-[#00ff88]';
-            document.getElementById('timerSubtitle').textContent = 'ТАЙМЕР МІСІЇ';
+            document.getElementById('timerSubtitle').textContent = 'ДО ЗАКРИТТЯ КОРИДОРУ';
             document.getElementById('timerDisplay').className = 'font-orbitron font-bold text-base sm:text-lg text-amber-400 text-glow-amber tracking-widest';
 
             document.getElementById('ambushAlarmModal').classList.add('hidden');
@@ -1099,7 +1089,7 @@
             goToStage(6);
         }
 
-        // ЕТАП 7: ДЗВІНОК ВІД NORTH-1 (СВЯТИЙ МИКОЛАЙ)
+        // ЕТАП 7: ДЗВІНОК ВІД NORTH-1
         function answerNikolaiCall() {
             stopRingtone();
             playSuccess();
@@ -1128,7 +1118,7 @@
             `;
         }
 
-        // ЕТАП 8: TOYOTA PRIUS + FM
+        // ЕТАП 8: АВТО + FM
         function priusConfirmCar() {
             playSuccess();
             document.getElementById('priusStep1').classList.add('hidden');
@@ -1174,31 +1164,20 @@
                 setTimeout(() => goToStage(9), 800);
             } else {
                 playError();
-                fb.textContent = '❌ НЕ ТА ХВИЛЯ! ПОСЛУХАЙ ЧАСТОТУ В PRIUS ЩЕ РАЗ.';
+                fb.textContent = '❌ НЕ ТА ХВИЛЯ! ПРОСЛУХАЙ ЧАСТОТУ НА БОРТУ ЩЕ РАЗ.';
                 fb.classList.add('bg-rose-500/20', 'text-rose-300');
             }
         }
 
-        // ЕТАП 9: ФІНАЛ
-        function verifyFinalCode(e) {
-            e.preventDefault();
-            const val = document.getElementById('finalCodeInput').value.trim().toUpperCase();
-            const fb = document.getElementById('stage9Feedback');
-            fb.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-[#00ff88]');
-
-            if (val === settings.finalCode.toUpperCase()) {
-                if (timerInterval) clearInterval(timerInterval);
-                playSuccess();
-                setTimeout(() => playSuccess(), 250);
-                goToStage(10);
-            } else {
-                playError();
-                fb.textContent = '❌ НЕВІРНИЙ КОД! ПЕРЕВІР КОРОБКУ ПІД ЛІЖКОМ.';
-                fb.classList.add('bg-rose-500/20', 'text-rose-300');
-            }
+        // ЕТАП 9: ФІНАЛ БЕЗ ПАПІРЦЯ З КОДОМ
+        function completeFinalMission() {
+            if (timerInterval) clearInterval(timerInterval);
+            playSuccess();
+            setTimeout(() => playSuccess(), 250);
+            goToStage(10);
         }
 
-        // ПІДКАЗКИ «ГЕТЬ НЕ ПОНЯВ» ДЛЯ КОЖНОГО ЕТАПУ
+        // ПІДКАЗКИ «ГЕТЬ НЕ ПОНЯВ»
         function openHelpModal() {
             let hint = "";
             if (isAlertActive) {
@@ -1209,7 +1188,7 @@
                         hint = "Просто натисни зелену кнопку «ПІДКЛЮЧИТИСЯ ДО КАНАЛУ», щоб розпочати місію.";
                         break;
                     case 1:
-                        hint = "Відповідай на питання про себе: тобі виповнюється 26 років, головне правило агента — стелс-режим, а керує операцією Святий Миколай (NORTH-1).";
+                        hint = "Підтвердь свої дані: рівень допуску — 26 років, протокол — Повний стелс, а дата відкриття північного коридору NORTH-1 — 6 грудня.";
                         break;
                     case 2:
                         hint = "Зайди в туалет (ванну кімнату) і загляни всередину картонної втулки рулона туалетного паперу — там приклеєний 3-значний код. Введи його в поле.";
@@ -1224,19 +1203,19 @@
                         hint = "Оглянь кімнату в пошуках ретранслятора (або натисни кнопку «Ретранслятор не знайдено», якщо обшук затягнувся).";
                         break;
                     case 6:
-                        hint = "На своєму iPhone відкрий Налаштування -> Wi-Fi і подивись на назву невідомої мережі — там написано азимут (градуси). Потім відкрий додаток «Компас» на iPhone, стань на кухні, повернися на цей градус і подивись вище рівня очей (на холодильник)!";
+                        hint = "На своєму телефоні відкрий Налаштування -> Wi-Fi і подивись на назву невідомої мережі — там написано азимут (градуси). Потім відкрий додаток «Компас», стань на кухні, повернися на цей градус і подивись вище рівня очей (на холодильник)!";
                         break;
                     case 7:
-                        hint = "Залізь на холодильник, дістань рюкзак, але не відкривай його на яскравому світлі! Зайди в темне місце (наприклад, у ванну без світла чи під ковдру), намацай усередині флешку і натисни «Знайшла якусь флешку».";
+                        hint = "Залізь на холодильник, дістань рюкзак, але не відкривай його на яскравому світлі! Зайди в темне місце (у темну кімнату чи під ковдру), намацай усередині флешку і натисни «Знайшла якусь флешку».";
                         break;
                     case 8:
-                        hint = `Вийди на вулицю до свого Toyota Prius, встав знайдену флешку в USB-порт магнітоли, послухай, яку радіочастоту повторює запис (${settings.targetFreq} MHz), і вистав таку саму цифру повзунком на екрані.`;
+                        hint = `Вийди на вулицю до машини, встав знайдену флешку в USB-порт магнітоли, послухай, яку радіочастоту повторює запис (${settings.targetFreq} MHz), і вистав таку саму цифру повзунком на екрані.`;
                         break;
                     case 9:
-                        hint = `1) Забери з підлокітника Prius подарунок від Миколая (захисне скло/аксесуар). 2) Піднімися на 2-й поверх у робочу зону, загляни під ліжко — там лежить коробка. Відкрий її та введи код усередині (або ${settings.finalCode}).`;
+                        hint = "1) Забери з підлокітника авто додаткове спорядження від NORTH-1. 2) Піднімися на 2-й поверх у робочу зону — там лежить коробка. Відкрий її та натисни «Вантаж забрано»!";
                         break;
                     default:
-                        hint = "Місію вже виконано! Насолоджуйся новим iPhone 18 Pro Max!";
+                        hint = "Місію вже виконано!";
                 }
             }
             document.getElementById('helpModalText').textContent = hint;
@@ -1247,7 +1226,6 @@
             document.getElementById('helpModal').classList.add('hidden');
         }
 
-        // КОНФЕТТІ
         function launchConfetti() {
             const canvas = document.getElementById('confettiCanvas');
             const ctx = canvas.getContext('2d');
@@ -1279,14 +1257,13 @@
             draw();
         }
 
-        // ADMIN ПАНЕЛЬ
         function saveState() {
-            try { localStorage.setItem('north1_nikolai_v1', JSON.stringify(settings)); } catch (e) {}
+            try { localStorage.setItem('north1_op0612_v3', JSON.stringify(settings)); } catch (e) {}
         }
 
         function loadState() {
             try {
-                const s = localStorage.getItem('north1_nikolai_v1');
+                const s = localStorage.getItem('north1_op0612_v3');
                 if (s) settings = { ...DEFAULT_SETTINGS, ...JSON.parse(s) };
             } catch (e) {}
         }
@@ -1297,7 +1274,6 @@
             document.getElementById('adminAmbushDelay').value = settings.ambushDelaySec;
             document.getElementById('adminFreq').value = settings.targetFreq;
             document.getElementById('adminHidingSpot').value = settings.hidingSpot;
-            document.getElementById('adminFinalCode').value = settings.finalCode;
             document.getElementById('adminModal').classList.remove('hidden');
         }
 
@@ -1311,7 +1287,6 @@
             settings.ambushDelaySec = parseInt(document.getElementById('adminAmbushDelay').value, 10) || DEFAULT_SETTINGS.ambushDelaySec;
             settings.targetFreq = parseFloat(document.getElementById('adminFreq').value) || DEFAULT_SETTINGS.targetFreq;
             settings.hidingSpot = document.getElementById('adminHidingSpot').value.trim() || DEFAULT_SETTINGS.hidingSpot;
-            settings.finalCode = document.getElementById('adminFinalCode').value.trim() || DEFAULT_SETTINGS.finalCode;
             saveState();
             closeAdminModal();
         }
@@ -1327,10 +1302,10 @@
             document.body.classList.remove('alert-mode');
             document.getElementById('ambushAlarmModal').classList.add('hidden');
             document.getElementById('statusDot').className = 'w-2 h-2 rounded-full bg-[#00ff88] animate-pulse inline-block';
-            document.getElementById('channelStatusText').textContent = 'SECTOR 60169 // NORTH-1';
+            document.getElementById('channelStatusText').textContent = 'SECTOR 60169 // OP-0612';
             document.getElementById('channelStatusText').className = 'text-amber-400 font-bold tracking-wider';
             document.getElementById('titleAccent').className = 'text-[#00ff88]';
-            document.getElementById('timerSubtitle').textContent = 'ТАЙМЕР МІСІЇ';
+            document.getElementById('timerSubtitle').textContent = 'ДО ЗАКРИТТЯ КОРИДОРУ';
             document.getElementById('timerDisplay').textContent = '30:00';
             document.getElementById('timerDisplay').className = 'font-orbitron font-bold text-base sm:text-lg text-amber-400 text-glow-amber tracking-widest';
 
