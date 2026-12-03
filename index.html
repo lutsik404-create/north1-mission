@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NORTH-1 // ОПЕРАЦІЯ 18 (SECTOR 60169)</title>
+    <title>NORTH-1 // СВЯТИЙ МИКОЛАЙ (SECTOR 60169)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
     
     <style>
         :root {
             --bg-dark: #030706;
-            --panel-bg: rgba(7, 17, 14, 0.92);
+            --panel-bg: rgba(7, 17, 14, 0.94);
             --neon-green: #00ff88;
             --neon-amber: #ffb000;
             --neon-red: #ff2a55;
@@ -21,8 +21,8 @@
 
         body.alert-mode {
             --active-accent: #ff2a55;
-            --bg-dark: #150206;
-            --panel-bg: rgba(29, 5, 11, 0.95);
+            --bg-dark: #180207;
+            --panel-bg: rgba(32, 5, 12, 0.96);
         }
 
         * {
@@ -30,24 +30,25 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        body {
+        html, body {
             background-color: var(--bg-dark);
             color: var(--active-accent);
             font-family: 'JetBrains Mono', monospace;
             margin: 0;
             padding: 0;
-            min-height: 100vh;
-            overflow-x: hidden;
-            transition: background-color 0.4s ease, color 0.3s ease;
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            transition: background-color 0.35s ease, color 0.3s ease;
         }
 
         .tactical-grid {
             position: fixed;
             inset: 0;
             background-image: 
-                linear-gradient(to right, rgba(0, 255, 136, 0.045) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 255, 136, 0.045) 1px, transparent 1px);
-            background-size: 26px 26px;
+                linear-gradient(to right, rgba(0, 255, 136, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 136, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
             pointer-events: none;
             z-index: 0;
         }
@@ -61,136 +62,102 @@
         .crt-scanlines {
             position: fixed;
             inset: 0;
-            background: linear-gradient(
-                rgba(18, 16, 16, 0) 50%, 
-                rgba(0, 0, 0, 0.32) 50%
-            );
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%);
             background-size: 100% 4px;
             pointer-events: none;
-            z-index: 50;
-        }
-
-        .scanner-beam {
-            position: fixed;
-            top: -10%;
-            left: 0;
-            width: 100%;
-            height: 70px;
-            background: linear-gradient(to bottom, transparent, rgba(0, 255, 136, 0.08), transparent);
-            animation: scanMove 6s linear infinite;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        body.alert-mode .scanner-beam {
-            background: linear-gradient(to bottom, transparent, rgba(255, 42, 85, 0.18), transparent);
-            animation-duration: 1.8s;
-        }
-
-        @keyframes scanMove {
-            0% { top: -10%; }
-            100% { top: 110%; }
+            z-index: 40;
         }
 
         .cyber-card {
             background: var(--panel-bg);
-            border: 1px solid rgba(0, 255, 136, 0.35);
-            box-shadow: 0 0 28px rgba(0, 255, 136, 0.08), inset 0 0 18px rgba(0, 255, 136, 0.03);
-            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 136, 0.38);
+            box-shadow: 0 0 24px rgba(0, 255, 136, 0.08), inset 0 0 14px rgba(0, 255, 136, 0.03);
+            backdrop-filter: blur(8px);
             position: relative;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         body.alert-mode .cyber-card {
-            border-color: rgba(255, 42, 85, 0.8);
-            box-shadow: 0 0 38px rgba(255, 42, 85, 0.3), inset 0 0 20px rgba(255, 42, 85, 0.12);
+            border-color: rgba(255, 42, 85, 0.85);
+            box-shadow: 0 0 34px rgba(255, 42, 85, 0.35);
         }
 
         .cyber-card::before, .cyber-card::after {
             content: '';
             position: absolute;
-            width: 14px;
-            height: 14px;
+            width: 10px;
+            height: 10px;
             border-color: var(--active-accent);
             border-style: solid;
             pointer-events: none;
         }
-
         .cyber-card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
         .cyber-card::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
         .font-orbitron { font-family: 'Orbitron', sans-serif; }
-
         .text-glow { text-shadow: 0 0 10px rgba(0, 255, 136, 0.6); }
         .text-glow-amber { text-shadow: 0 0 10px rgba(255, 176, 0, 0.65); }
-        .text-glow-red { text-shadow: 0 0 14px rgba(255, 42, 85, 0.85); }
+        .text-glow-red { text-shadow: 0 0 14px rgba(255, 42, 85, 0.9); }
 
         .spy-input {
-            background: rgba(2, 12, 9, 0.94);
-            border: 1px solid rgba(0, 255, 136, 0.5);
+            background: rgba(2, 12, 9, 0.95);
+            border: 1px solid rgba(0, 255, 136, 0.55);
             color: #00ff88;
             outline: none;
-            transition: all 0.2s ease;
         }
         .spy-input:focus {
             border-color: #00ff88;
-            box-shadow: 0 0 16px rgba(0, 255, 136, 0.35);
-        }
-
-        body.alert-mode .spy-input {
-            border-color: rgba(255, 42, 85, 0.75);
-            color: #ff2a55;
+            box-shadow: 0 0 14px rgba(0, 255, 136, 0.35);
         }
 
         .spy-btn {
-            background: linear-gradient(180deg, rgba(0, 255, 136, 0.22) 0%, rgba(0, 255, 136, 0.08) 100%);
+            background: linear-gradient(180deg, rgba(0, 255, 136, 0.24) 0%, rgba(0, 255, 136, 0.09) 100%);
             border: 1px solid var(--neon-green);
             color: var(--neon-green);
             text-transform: uppercase;
-            letter-spacing: 0.07em;
-            transition: all 0.15s ease;
-            box-shadow: 0 0 14px rgba(0, 255, 136, 0.16);
+            letter-spacing: 0.06em;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.16);
         }
-        .spy-btn:active { transform: scale(0.98); background: rgba(0, 255, 136, 0.32); }
+        .spy-btn:active { transform: scale(0.98); background: rgba(0, 255, 136, 0.35); }
 
         .spy-btn-red {
-            background: linear-gradient(180deg, rgba(255, 42, 85, 0.35) 0%, rgba(255, 42, 85, 0.15) 100%);
+            background: linear-gradient(180deg, rgba(255, 42, 85, 0.4) 0%, rgba(255, 42, 85, 0.18) 100%);
             border: 1px solid var(--neon-red);
             color: #ffffff;
             text-transform: uppercase;
-            letter-spacing: 0.07em;
-            box-shadow: 0 0 18px rgba(255, 42, 85, 0.4);
+            letter-spacing: 0.06em;
+            box-shadow: 0 0 18px rgba(255, 42, 85, 0.45);
         }
+        .spy-btn-red:active { transform: scale(0.98); }
 
         .toggle-track {
-            width: 66px;
-            height: 34px;
+            width: 54px;
+            height: 28px;
             background: #0a1411;
             border: 1px solid rgba(0, 255, 136, 0.35);
             border-radius: 999px;
             position: relative;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.2s ease;
         }
         .toggle-track.active {
             background: rgba(0, 255, 136, 0.25);
             border-color: #00ff88;
-            box-shadow: 0 0 15px rgba(0, 255, 136, 0.35);
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.35);
         }
         .toggle-thumb {
-            width: 26px;
-            height: 26px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
             background: #374151;
             position: absolute;
             top: 3px;
-            left: 4px;
-            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            left: 3px;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .toggle-track.active .toggle-thumb {
-            left: 34px;
+            left: 29px;
             background: #00ff88;
-            box-shadow: 0 0 10px #00ff88;
+            box-shadow: 0 0 8px #00ff88;
         }
 
         input[type=range].freq-slider {
@@ -200,31 +167,29 @@
         }
         input[type=range].freq-slider::-webkit-slider-runnable-track {
             width: 100%;
-            height: 10px;
+            height: 8px;
             background: rgba(0, 255, 136, 0.15);
             border: 1px solid rgba(0, 255, 136, 0.45);
             border-radius: 999px;
         }
         input[type=range].freq-slider::-webkit-slider-thumb {
-            height: 28px;
-            width: 28px;
+            height: 24px;
+            width: 24px;
             border-radius: 50%;
             background: #00ff88;
-            border: 3px solid #030706;
-            box-shadow: 0 0 14px #00ff88;
+            border: 2px solid #030706;
+            box-shadow: 0 0 12px #00ff88;
             cursor: pointer;
             -webkit-appearance: none;
-            margin-top: -10px;
+            margin-top: -9px;
         }
 
         @keyframes ringPulse {
             0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
-            70% { transform: scale(1.06); box-shadow: 0 0 0 22px rgba(0, 255, 136, 0); }
+            70% { transform: scale(1.04); box-shadow: 0 0 0 16px rgba(0, 255, 136, 0); }
             100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
         }
-        .call-ring-btn {
-            animation: ringPulse 1.6s infinite;
-        }
+        .call-ring-btn { animation: ringPulse 1.5s infinite; }
 
         #confettiCanvas {
             position: fixed;
@@ -236,609 +201,521 @@
 </head>
 <body class="selection:bg-[#00ff88] selection:text-black">
     <div class="tactical-grid"></div>
-    <div class="scanner-beam"></div>
     <div class="crt-scanlines"></div>
     <canvas id="confettiCanvas"></canvas>
 
-    <div class="relative z-10 max-w-xl mx-auto px-4 py-4 sm:py-6 flex flex-col min-h-screen justify-between">
+    <!-- КОМПАКТНИЙ КОНТЕЙНЕР 100dvh БЕЗ СКРОЛУ -->
+    <div class="relative z-10 max-w-md mx-auto h-[100dvh] px-3 py-2.5 flex flex-col justify-between">
         
         <!-- ВЕРХНЯ ПАНЕЛЬ HUD -->
-        <header class="cyber-card rounded-2xl p-3.5 sm:p-4 mb-4">
-            <div class="flex items-center justify-between border-b border-emerald-500/25 pb-2 mb-2.5 text-[11px] sm:text-xs">
-                <div class="flex items-center gap-2">
-                    <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-[#00ff88] animate-pulse inline-block"></span>
+        <header class="cyber-card rounded-xl px-3 py-2 shrink-0">
+            <div class="flex items-center justify-between border-b border-emerald-500/20 pb-1.5 mb-1.5 text-[10px]">
+                <div class="flex items-center gap-1.5">
+                    <span id="statusDot" class="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse inline-block"></span>
                     <span id="channelStatusText" class="text-amber-400 font-bold tracking-wider">SECTOR 60169 // NORTH-1</span>
                 </div>
-                <button id="soundToggleBtn" onclick="toggleAudio()" class="px-2.5 py-1 rounded-lg border border-emerald-500/40 text-[10px] sm:text-xs hover:bg-emerald-500/20 transition flex items-center gap-1.5">
-                    <span id="soundIcon">🔇</span>
-                    <span id="soundLabel">ЗВУК: ВИМК</span>
-                </button>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="openHelpModal()" class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/60 text-amber-300 font-bold hover:bg-amber-500/30 transition">
+                        ? ГЕТЬ НЕ ПОНЯВ
+                    </button>
+                    <button onclick="toggleAudio()" class="px-2 py-0.5 rounded border border-emerald-500/40 hover:bg-emerald-500/20 transition">
+                        <span id="soundIcon">🔇</span>
+                    </button>
+                </div>
             </div>
 
             <div class="flex items-center justify-between gap-2">
                 <div>
-                    <div class="text-[10px] text-emerald-400/70 uppercase tracking-widest">DIRECTIVE N1-60169</div>
-                    <h1 class="font-orbitron font-black text-base sm:text-xl text-glow tracking-wider text-white">
-                        ОПЕРАЦІЯ <span id="titleAccent" class="text-[#00ff88]">«18»</span>
+                    <div class="text-[9px] text-emerald-400/70 uppercase tracking-widest">СПЕЦВІДДІЛ «6 ГРУДНЯ»</div>
+                    <h1 class="font-orbitron font-black text-sm sm:text-base text-glow tracking-wider text-white">
+                        NORTH-1 <span id="titleAccent" class="text-[#00ff88]">// OPS-26</span>
                     </h1>
                 </div>
 
-                <div id="timerBox" class="text-right bg-black/65 border border-emerald-500/35 rounded-xl px-3 py-1.5 transition-all">
-                    <div id="timerSubtitle" class="text-[9px] text-amber-400/80 uppercase tracking-widest">ЧАС ДО ЗАЧИСТКИ</div>
-                    <div id="timerDisplay" class="font-orbitron font-bold text-lg sm:text-2xl text-amber-400 text-glow-amber tracking-widest">
+                <div class="text-right bg-black/70 border border-emerald-500/35 rounded-lg px-2.5 py-1">
+                    <div id="timerSubtitle" class="text-[8px] text-amber-400/80 uppercase tracking-widest">ТАЙМЕР МІСІЇ</div>
+                    <div id="timerDisplay" class="font-orbitron font-bold text-base sm:text-lg text-amber-400 text-glow-amber tracking-widest">
                         30:00
                     </div>
                 </div>
             </div>
 
-            <div class="mt-3">
-                <div class="flex justify-between text-[10px] text-emerald-300/80 mb-1">
-                    <span id="progressLabel">СТАТУС: ОЧІКУВАННЯ АГЕНТА</span>
-                    <span id="progressStepCount">0 / 6</span>
+            <div class="mt-1.5">
+                <div class="flex justify-between text-[9px] text-emerald-300/80 mb-0.5">
+                    <span id="progressLabel">ОЧІКУВАННЯ ПІДКЛЮЧЕННЯ</span>
+                    <span id="progressStepCount">0 / 9</span>
                 </div>
-                <div class="w-full h-2 bg-black/80 rounded-full overflow-hidden border border-emerald-500/30 p-0.5">
-                    <div id="progressBar" class="h-full bg-[#00ff88] rounded-full transition-all duration-500 shadow-[0_0_10px_#00ff88]" style="width: 0%;"></div>
+                <div class="w-full h-1.5 bg-black/80 rounded-full overflow-hidden border border-emerald-500/30">
+                    <div id="progressBar" class="h-full bg-[#00ff88] transition-all duration-400" style="width: 0%;"></div>
                 </div>
             </div>
         </header>
 
-        <!-- ГОЛОВНА РОБОЧА ОБЛАСТЬ -->
-        <main class="flex-grow flex flex-col justify-center my-1">
+        <!-- ОСНОВНИЙ ЕКРАН ЕТАПІВ -->
+        <main class="flex-1 flex flex-col justify-center my-1.5 min-h-0">
 
-            <!-- ЕКРАН 0: ВСТУПНИЙ БРИФІНГ -->
-            <section id="screen-intro" class="cyber-card rounded-2xl p-5 sm:p-6">
-                <div class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 text-xs font-bold mb-3">
-                    🕵️‍♀️ ДОСЬЄ: АГЕНТ МЕЛАНІЯ // ДЕНЬ НАРОДЖЕННЯ
+            <!-- ЕКРАН 0: СТАРТ -->
+            <section id="screen-intro" class="cyber-card rounded-xl p-4 flex flex-col justify-between">
+                <div>
+                    <div class="inline-block px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/50 text-amber-300 text-[10px] font-bold mb-2">
+                        🎅 КАНАЛ ЗВ'ЯЗКУ: NORTH-1 (СВЯТИЙ МИКОЛАЙ)
+                    </div>
+                    <h2 class="font-orbitron text-base sm:text-lg font-bold text-white mb-2">
+                        УВАГА, АГЕНТЕ МЕЛАНІЯ!
+                    </h2>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed mb-2.5">
+                        Зафіксовано витік даних у <span class="text-amber-400 font-bold">Секторі 60169</span>. На зв'язок достроково вийшов командир спецвідділу «6 грудня» — <strong>NORTH-1 (Святий Миколай)</strong>.
+                    </p>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed mb-3">
+                        Твоє завдання: зачистити сліди, зібрати перехоплені модулі по будинку й у твоєму <strong>Toyota Prius</strong>, та забрати головний спецвантаж до дня народження.
+                    </p>
                 </div>
-                <h2 class="font-orbitron text-lg sm:text-2xl font-bold text-white mb-3 leading-snug">
-                    УВАГА, ОПЕРАТИВНИКУ!
-                </h2>
-                <p class="text-sm text-emerald-100/90 leading-relaxed mb-3">
-                    Командування <strong>NORTH-1</strong> зафіксувало зовнішнє втручання у <span class="text-amber-400 font-semibold">Секторі 60169</span>. Ваша легенда прикриття — <em>«звичайні мешканці двоповерхового таунхауса, які просто купили 75-дюймовий ТВ і пройшли GTA VI»</em> — під загрозою розкриття.
-                </p>
-                <p class="text-sm text-emerald-100/90 leading-relaxed mb-4">
-                    У будинку та в твоєму тактичному <strong>Toyota Prius</strong> заховано перехоплювачі й <strong>спецвантаж</strong>. Пройди 6 рівнів захисту, щоб зачистити сліди та забрати головний артефакт.
-                </p>
-                <div class="bg-black/60 border-l-2 border-[#00ff88] p-3 rounded-r-xl text-xs text-emerald-200/90 mb-5">
-                    <strong>ПІДКАЗКА:</strong> Увімкни звук на терміналі для тактичних сигналів зв'язку.
-                </div>
-                <button onclick="startMission()" class="spy-btn w-full py-4 rounded-xl font-orbitron font-bold text-sm sm:text-base cursor-pointer">
-                    ▶ АКТИВУВАТИ ТЕРМІНАЛ
+                <button onclick="startMission()" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs sm:text-sm cursor-pointer">
+                    ▶ ПІДКЛЮЧИТИСЯ ДО КАНАЛУ
                 </button>
             </section>
 
-            <!-- ЕТАП 1: ВЕРИФІКАЦІЯ У ВІТАЛЬНІ -->
-            <section id="screen-stage-1" class="hidden cyber-card rounded-2xl p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold">
-                        ЕТАП 1 / 6
-                    </span>
-                    <span class="text-[11px] text-amber-400 font-semibold">[ВЕРИФІКАЦІЯ ОСОБИ]</span>
-                </div>
-                <h2 class="font-orbitron text-lg sm:text-xl font-bold text-white mb-2">
-                    ІДЕНТИФІКАЦІЯ АГЕНТА
-                </h2>
-                <p class="text-xs sm:text-sm text-emerald-200/85 mb-4">
-                    Підтвердь допуск, відповівши на 3 контрольні питання штабу NORTH-1:
-                </p>
-
-                <div class="bg-black/65 border border-emerald-500/30 rounded-xl p-4 mb-4">
-                    <div class="text-[11px] text-amber-400 font-bold mb-1" id="qCounter">ПИТАННЯ 1 ІЗ 3</div>
-                    <div class="text-sm sm:text-base font-bold text-white mb-4 leading-snug" id="qText">
-                        Завантаження...
+            <!-- ЕТАП 1: АВТОРИЗАЦІЯ (3 ПИТАННЯ) -->
+            <section id="screen-stage-1" class="hidden cyber-card rounded-xl p-4 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 1 / 9</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[АВТОРИЗАЦІЯ АГЕНТА]</span>
                     </div>
-                    <div id="qOptions" class="space-y-2.5"></div>
+                    <h2 class="font-orbitron text-sm sm:text-base font-bold text-white mb-1.5">
+                        ПІДТВЕРДЖЕННЯ ОСОБИ
+                    </h2>
+                    <div class="bg-black/65 border border-emerald-500/30 rounded-lg p-3 mb-2">
+                        <div class="text-[10px] text-amber-400 font-bold mb-1" id="qCounter">ПИТАННЯ 1 ІЗ 3</div>
+                        <div class="text-xs sm:text-sm font-bold text-white mb-2.5 leading-snug" id="qText">...</div>
+                        <div id="qOptions" class="space-y-1.5"></div>
+                    </div>
                 </div>
-
-                <div id="stage1Feedback" class="hidden text-center text-xs font-bold py-2.5 px-3 rounded-xl"></div>
+                <div id="stage1Feedback" class="hidden text-center text-[11px] font-bold py-1.5 px-2 rounded-lg"></div>
             </section>
 
-            <!-- ЕТАП 2: SURFACE PRO 4 (МОРЗЕ) + 4 КАНАЛИ ЗВ'ЯЗКУ -->
-            <section id="screen-stage-2" class="hidden cyber-card rounded-2xl p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold">
-                        ЕТАП 2 / 6
-                    </span>
-                    <span class="text-[11px] text-amber-400 font-semibold">[ТЕРМІНАЛ SURFACE PRO 4]</span>
-                </div>
-                <h2 class="font-orbitron text-lg sm:text-xl font-bold text-white mb-2">
-                    ПЕРЕХОПЛЕННЯ СИГНАЛУ МОРЗЕ
-                </h2>
-                <div class="bg-black/65 border border-emerald-500/25 rounded-xl p-3.5 mb-4 text-xs sm:text-sm text-emerald-100 leading-relaxed">
-                    <strong>ДІЯ:</strong> Знайди резервний планшет <strong>Surface Pro 4</strong>. Запусти на ньому аудіофайл із азбукою Морзе та розшифруй комбінацію для 4 каналів зв'язку (або відкрий архів із підказкою) і вистав перемикачі нижче:
-                </div>
-
-                <div class="grid grid-cols-1 gap-3 mb-5">
-                    <div class="flex items-center justify-between bg-black/70 border border-emerald-500/30 rounded-xl px-4 py-3">
-                        <div>
-                            <div class="font-orbitron font-bold text-sm text-white">КАНАЛ ALPHA</div>
-                            <div id="sw-label-0" class="text-[11px] text-gray-400">СТАТУС: ВИМКНЕНО (OFF)</div>
-                        </div>
-                        <div id="sw-0" onclick="toggleSwitch(0)" class="toggle-track">
-                            <div class="toggle-thumb"></div>
-                        </div>
+            <!-- ЕТАП 2: ВТУЛКА ТУАЛЕТНОГО ПАПЕРУ (427) -->
+            <section id="screen-stage-2" class="hidden cyber-card rounded-xl p-4 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 2 / 9</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[СХРОН У ВБИРАЛЬНІ]</span>
                     </div>
-
-                    <div class="flex items-center justify-between bg-black/70 border border-emerald-500/30 rounded-xl px-4 py-3">
-                        <div>
-                            <div class="font-orbitron font-bold text-sm text-white">КАНАЛ BETA</div>
-                            <div id="sw-label-1" class="text-[11px] text-gray-400">СТАТУС: ВИМКНЕНО (OFF)</div>
-                        </div>
-                        <div id="sw-1" onclick="toggleSwitch(1)" class="toggle-track">
-                            <div class="toggle-thumb"></div>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between bg-black/70 border border-emerald-500/30 rounded-xl px-4 py-3">
-                        <div>
-                            <div class="font-orbitron font-bold text-sm text-white">КАНАЛ GAMMA</div>
-                            <div id="sw-label-2" class="text-[11px] text-gray-400">СТАТУС: ВИМКНЕНО (OFF)</div>
-                        </div>
-                        <div id="sw-2" onclick="toggleSwitch(2)" class="toggle-track">
-                            <div class="toggle-thumb"></div>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between bg-black/70 border border-emerald-500/30 rounded-xl px-4 py-3">
-                        <div>
-                            <div class="font-orbitron font-bold text-sm text-white">КАНАЛ DELTA</div>
-                            <div id="sw-label-3" class="text-[11px] text-gray-400">СТАТУС: ВИМКНЕНО (OFF)</div>
-                        </div>
-                        <div id="sw-3" onclick="toggleSwitch(3)" class="toggle-track">
-                            <div class="toggle-thumb"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="stage2Feedback" class="hidden text-center text-xs font-bold py-2.5 px-3 rounded-xl mb-3"></div>
-
-                <button onclick="checkSwitches()" class="spy-btn w-full py-3.5 rounded-xl font-orbitron font-bold text-sm cursor-pointer">
-                    ⚡ СИНХРОНІЗУВАТИ КАНАЛИ
-                </button>
-            </section>
-
-            <!-- ЕТАП 3: ТАКТИЧНИЙ РЮКЗАК (+ РАПТОВА ЧЕРВОНА ТРИВОГА!) -->
-            <section id="screen-stage-3" class="hidden cyber-card rounded-2xl p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold">
-                        ЕТАП 3 / 6
-                    </span>
-                    <span class="text-[11px] text-amber-400 font-semibold">[ПОШУК СПОРЯДЖЕННЯ]</span>
-                </div>
-                <h2 class="font-orbitron text-lg sm:text-xl font-bold text-white mb-2">
-                    ТАКТИЧНИЙ РЮКЗАК
-                </h2>
-                <div class="bg-black/65 border border-emerald-500/30 rounded-xl p-3.5 mb-4 text-xs sm:text-sm text-emerald-100 leading-relaxed space-y-2">
-                    <p>
-                        <strong>1. ОБШУК:</strong> Знайди у будинку темний тактичний рюкзак (перевір комору / передпокій).
+                    <h2 class="font-orbitron text-sm sm:text-base font-bold text-white mb-2">
+                        КЛЮЧ ДОСТУПУ ДО АРХІВУ
+                    </h2>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed mb-2.5">
+                        Перед виходом зі зв'язку зв'язковий залишив 3-значний ключ у місці, де <strong>секрети намотуються шар за шаром</strong> (перевір санітарний вузол).
                     </p>
-                    <p>
-                        <strong>2. ЗАЧІПКА:</strong> Відкрий основне відділення — всередині спрацює підсвітка або лежить картка з кодом розблокування наступного рівня. Введи знайдений шифр нижче:
+                    <p class="text-[11px] text-amber-300/90 mb-3">
+                        Знайди цифри всередині циліндра та введи для валідації в системі:
                     </p>
                 </div>
 
-                <form onsubmit="verifyBackpackCode(event)" class="space-y-3">
-                    <label class="block text-[11px] uppercase tracking-widest text-emerald-400/80 text-center">
-                        КОД ІЗ ТАКТИЧНОГО РЮКЗАКА:
-                    </label>
-                    <input 
-                        type="text" 
-                        id="backpackInput" 
-                        autocomplete="off"
-                        placeholder="ВВЕДІТЬ КОД..."
-                        class="spy-input w-full px-4 py-3.5 rounded-xl text-center font-orbitron text-xl tracking-widest uppercase"
-                    >
-                    <div id="stage3BoxFeedback" class="hidden text-center text-xs font-bold py-2 px-3 rounded-xl"></div>
-                    <button type="submit" class="spy-btn w-full py-3.5 rounded-xl font-orbitron font-bold text-sm cursor-pointer">
-                        🔓 РОЗБЛОКУВАТИ ДАНІ
+                <form onsubmit="verifyTubeCode(event)" class="space-y-2">
+                    <input type="text" id="tubeCodeInput" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="ВВЕДИ КОД (3 ЦИФРИ)..." class="spy-input w-full px-3 py-2.5 rounded-lg text-center font-orbitron text-lg tracking-widest uppercase">
+                    <div id="stage2Feedback" class="hidden text-center text-[11px] font-bold py-1.5 px-2 rounded-lg"></div>
+                    <button type="submit" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
+                        🔓 ВАЛІДУВАТИ КЛЮЧ
                     </button>
                 </form>
             </section>
 
-            <!-- ЕТАП 4: ВХІДНИЙ ВИКЛИК ВІД NORTH-1 + КРІО-КАМЕРА -->
-            <section id="screen-stage-4" class="hidden cyber-card rounded-2xl p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 text-xs font-bold">
-                        ЕТАП 4 / 6 // ЗАХИЩЕНИЙ КАНАЛ
-                    </span>
-                    <span class="text-[11px] text-[#00ff88] font-bold">[ЕКСТРЕНИЙ ЗВ'ЯЗОК]</span>
+            <!-- ЕТАП 3: SURFACE PRO 4 (КОШИК + МОРЗЕ -> BAG) -->
+            <section id="screen-stage-3" class="hidden cyber-card rounded-xl p-4 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 3 / 9</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[SURFACE PRO 4]</span>
+                    </div>
+                    <div class="bg-amber-500/10 border border-amber-400/50 rounded-lg p-2 mb-2 text-[11px] text-amber-200 leading-snug">
+                        <strong>УВАГА:</strong> Вороги намагалися вкрасти дані з планшета <strong>Surface Pro 4</strong>, але не встигли й скинули архів у <strong>Кошик</strong>!
+                    </div>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed mb-2.5">
+                        Віднови архів із Кошика на Surface Pro 4, відкрий його тим самим паролем (<strong id="hintPwdSpan">427</strong>), прослухай аудіо з <strong>азбукою Морзе</strong> за допомогою таблиці всередині та введи розшифроване слово:
+                    </p>
                 </div>
 
-                <!-- Екран вхідного виклику -->
-                <div id="commandIncomingBox" class="text-center py-6">
-                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-emerald-500/20 border-2 border-[#00ff88] flex items-center justify-center text-5xl shadow-[0_0_30px_rgba(0,255,136,0.4)]">
-                        🎖️
-                    </div>
-                    <div class="text-xs text-amber-400 uppercase tracking-widest font-bold mb-1 animate-pulse">
-                        ВХІДНИЙ ВИКЛИК ПО СУПУТНИКУ...
-                    </div>
-                    <h2 class="font-orbitron text-xl sm:text-2xl font-black text-white text-glow mb-1">
-                        NORTH-1 // COMMAND
-                    </h2>
-                    <div class="text-xs text-emerald-300/80 mb-8">
-                        Канал: <strong>ALPHA-ENCRYPTED</strong>
-                    </div>
-
-                    <button onclick="answerCommandCall()" class="call-ring-btn w-full sm:w-auto px-8 py-4 rounded-full bg-[#00ff88] text-black font-orbitron font-black text-sm sm:text-base tracking-wider shadow-[0_0_25px_#00ff88] cursor-pointer">
-                        📞 ПРИЙНЯТИ ВИКЛИК
-                    </button>
-                </div>
-
-                <!-- Чат-діалог з NORTH-1 + Кріо-камера -->
-                <div id="commandDialogueBox" class="hidden">
-                    <div class="flex items-center gap-3 border-b border-emerald-500/30 pb-3 mb-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-[#00ff88] flex items-center justify-center text-xl">🎖️</div>
-                        <div>
-                            <div class="font-orbitron font-bold text-sm text-white">NORTH-1 (Командування)</div>
-                            <div class="text-[10px] text-[#00ff88]">● У мережі // Прямий канал</div>
-                        </div>
-                    </div>
-
-                    <div id="commandChatMessages" class="space-y-2.5 max-h-60 overflow-y-auto pr-1 mb-4 text-xs sm:text-sm">
-                        <div class="bg-black/75 border border-emerald-500/35 rounded-2xl rounded-tl-none p-3 text-emerald-100 leading-relaxed">
-                            «Агенте, на зв'язку <strong>NORTH-1</strong>. Глушник спрацював чисто — групу перехоплення відведено від вашого таунхауса. З Днем народження! Пора забрати перший компонент твого нового спорядження.»
-                        </div>
-                    </div>
-
-                    <div id="commandReplyBtns" class="space-y-2 mb-3">
-                        <button onclick="advanceCommandChat(1)" class="spy-btn w-full py-3 px-4 rounded-xl text-xs font-bold text-left cursor-pointer">
-                            💬 «Прийнято, NORTH-1! Де шукати компонент?»
-                        </button>
-                    </div>
-
-                    <!-- Блок введення серійного коду з оптичного фільтра (захисного скла) -->
-                    <div id="commandFilterTask" class="hidden border-t border-emerald-500/30 pt-3 mt-3">
-                        <div class="bg-amber-500/10 border border-amber-400/50 rounded-xl p-3 mb-3 text-xs text-amber-200 leading-relaxed">
-                            <strong>ДИРЕКТИВА NORTH-1:</strong><br>
-                            1. Заглянь у <strong>морозилку (Кріо-камеру)</strong> і дістань льодяний блок.<br>
-                            2. Розтопи кригу під теплою водою у раковині, щоб дістати ключ до схованки з <strong>«Квантовим оптичним фільтром»</strong>.<br>
-                            3. Забери цей прозорий артефакт і введи серійний код із його упаковки:
-                        </div>
-
-                        <form onsubmit="verifyCommandFilter(event)" class="space-y-2.5">
-                            <input 
-                                type="text" 
-                                id="commandFilterInput" 
-                                autocomplete="off"
-                                placeholder="СЕРІЙНИЙ КОД ФІЛЬТРА..."
-                                class="spy-input w-full px-4 py-3 rounded-xl text-center font-orbitron text-lg tracking-widest uppercase"
-                            >
-                            <div id="stage4Feedback" class="hidden text-center text-xs font-bold py-2 px-3 rounded-xl"></div>
-                            <button type="submit" class="spy-btn w-full py-3.5 rounded-xl font-orbitron font-bold text-sm cursor-pointer">
-                                ✨ КАЛІБРУВАТИ ОПТИЧНИЙ ФІЛЬТР
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ЕТАП 5: ЕФІР У TOYOTA PRIUS (104.8 MHz) -->
-            <section id="screen-stage-5" class="hidden cyber-card rounded-2xl p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold">
-                        ЕТАП 5 / 6
-                    </span>
-                    <span class="text-[11px] text-amber-400 font-semibold">[ПОЛЬОВИЙ ВИХІД // PRIUS]</span>
-                </div>
-
-                <h2 class="font-orbitron text-lg sm:text-xl font-bold text-white mb-2">
-                    ПЕРЕХОПЛЕННЯ В TOYOTA PRIUS
-                </h2>
-
-                <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed mb-4">
-                    Вийди на парковку до твого <strong>Toyota Prius</strong>. Перевір бардачок / підлокітник — там заховано <strong>USB-носій</strong> із частотою передачі та кодом підтвердження. Налаштуй сканер нижче на потрібну хвилю та введи код:
-                </p>
-
-                <div class="bg-black/80 border border-emerald-500/35 rounded-xl p-4 mb-4">
-                    <div class="flex items-baseline justify-between mb-2">
-                        <span class="text-[11px] text-emerald-400/70">ЧАСТОТА ПРИЙМАЧА:</span>
-                        <span id="freqValueDisplay" class="font-orbitron text-2xl sm:text-3xl font-black text-amber-400 text-glow-amber">
-                            94.0 MHz
-                        </span>
-                    </div>
-
-                    <div class="w-full h-16 bg-[#020806] border border-emerald-500/20 rounded-lg overflow-hidden mb-3 flex items-center">
-                        <svg viewBox="0 0 300 60" class="w-full h-full">
-                            <path id="wavePath" d="M 0 30 Q 75 5, 150 30 T 300 30" fill="none" stroke="#ffb000" stroke-width="2.5" />
-                        </svg>
-                    </div>
-
-                    <input 
-                        type="range" 
-                        id="freqSlider" 
-                        min="87.5" 
-                        max="108.0" 
-                        step="0.1" 
-                        value="94.0"
-                        oninput="updateFrequency(this.value)"
-                        class="freq-slider"
-                    >
-                    <div class="flex justify-between text-[10px] text-emerald-500/60 mt-1.5 font-bold">
-                        <span>87.5 FM</span>
-                        <span>98.0 FM</span>
-                        <span>108.0 FM</span>
-                    </div>
-                </div>
-
-                <form onsubmit="verifyPriusRadio(event)" class="space-y-3">
-                    <input 
-                        type="text" 
-                        id="priusCodeInput" 
-                        maxlength="4"
-                        autocomplete="off"
-                        placeholder="КОД ІЗ PRIUS..."
-                        class="spy-input w-full px-4 py-3 rounded-xl text-center font-orbitron text-lg tracking-widest uppercase"
-                    >
-                    <div id="stage5Feedback" class="hidden text-center text-xs font-bold py-2 px-3 rounded-xl"></div>
-                    <button type="submit" class="spy-btn w-full py-3.5 rounded-xl font-orbitron font-bold text-sm cursor-pointer">
-                        📡 ПІДТВЕРДИТИ СИГНАЛ ІЗ PRIUS
+                <form onsubmit="verifyMorseCode(event)" class="space-y-2">
+                    <input type="text" id="morseCodeInput" autocomplete="off" placeholder="СЛОВО З МОРЗЕ..." class="spy-input w-full px-3 py-2.5 rounded-lg text-center font-orbitron text-lg tracking-widest uppercase">
+                    <div id="stage3Feedback" class="hidden text-center text-[11px] font-bold py-1.5 px-2 rounded-lg"></div>
+                    <button type="submit" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
+                        📡 ПІДТВЕРДИТИ ДЕШИФРУВАННЯ
                     </button>
                 </form>
             </section>
 
-            <!-- ЕТАП 6: РАДАР + ФІЗИЧНИЙ ЗАМОК + ФІНАЛ «АПАРАТУРА ЗАСТАРІЛА» -->
-            <section id="screen-stage-6" class="hidden cyber-card rounded-2xl p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold">
-                        ЕТАП 6 / 6
-                    </span>
-                    <span class="text-[11px] text-amber-400 font-semibold">[ФІНАЛЬНИЙ РУБІЖ]</span>
-                </div>
-
-                <!-- ЧАСТИНА 6А: Інтерактивний радар таунхауса -->
-                <div id="stage6MapPart">
-                    <h2 class="font-orbitron text-lg sm:text-xl font-bold text-white mb-2">
-                        ТАКТИЧНИЙ РАДАР ШТАБУ
-                    </h2>
-                    <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed mb-3">
-                        Сигнал із Пріуса локалізував фінальний контейнер! Натисни на сектор таунхауса, де зберігається резервне спорядження:
+            <!-- ЕТАП 4: ПАЗЛИ З РЮКЗАКА (4 ТУМБЛЕРИ) -->
+            <section id="screen-stage-4" class="hidden cyber-card rounded-xl p-3.5 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 4 / 9</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[МАТРИЦЯ КАНАЛІВ]</span>
+                    </div>
+                    <p class="text-[11px] text-emerald-100/90 leading-snug mb-2">
+                        У рюкзаку (<strong>BAG</strong>) лежать нарізані фрагменти схеми. Склади пазл із 16 квадратів і вистав тумблери точно за схемою:
                     </p>
 
-                    <div class="grid grid-cols-2 gap-2.5 mb-4">
-                        <button onclick="selectRadarSector(1)" class="p-3.5 rounded-xl bg-black/75 border border-emerald-500/35 hover:border-[#00ff88] text-left transition group">
-                            <div class="text-[10px] text-emerald-400/70">СЕКТОР 01</div>
-                            <div class="font-orbitron font-bold text-xs sm:text-sm text-white group-hover:text-[#00ff88]">📺 ВІТАЛЬНЯ (75" ТВ)</div>
-                        </button>
-                        <button onclick="selectRadarSector(2)" class="p-3.5 rounded-xl bg-black/75 border border-emerald-500/35 hover:border-[#00ff88] text-left transition group">
-                            <div class="text-[10px] text-emerald-400/70">СЕКТОР 02</div>
-                            <div class="font-orbitron font-bold text-xs sm:text-sm text-white group-hover:text-[#00ff88]">🧊 КУХНЯ (КРІО)</div>
-                        </button>
-                        <button onclick="selectRadarSector(3)" class="p-3.5 rounded-xl bg-black/75 border border-emerald-500/35 hover:border-[#00ff88] text-left transition group">
-                            <div class="text-[10px] text-emerald-400/70">СЕКТОР 03</div>
-                            <div class="font-orbitron font-bold text-xs sm:text-sm text-white group-hover:text-[#00ff88]">🔥 ПАТІО / ГРИЛЬ</div>
-                        </button>
-                        <button onclick="selectRadarSector(4)" class="p-3.5 rounded-xl bg-black/75 border border-emerald-500/35 hover:border-[#00ff88] text-left transition group">
-                            <div class="text-[10px] text-emerald-400/70">СЕКТОР 04</div>
-                            <div class="font-orbitron font-bold text-xs sm:text-sm text-white group-hover:text-[#00ff88]">🔐 ДРУГИЙ ПОВЕРХ</div>
-                        </button>
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                        <div class="flex items-center justify-between bg-black/75 border border-emerald-500/30 rounded-lg px-2.5 py-2">
+                            <div>
+                                <div class="font-orbitron font-bold text-xs text-white">ALPHA</div>
+                                <div id="sw-label-0" class="text-[9px] text-gray-400">OFF</div>
+                            </div>
+                            <div id="sw-0" onclick="toggleSwitch(0)" class="toggle-track"><div class="toggle-thumb"></div></div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-black/75 border border-emerald-500/30 rounded-lg px-2.5 py-2">
+                            <div>
+                                <div class="font-orbitron font-bold text-xs text-white">BETTA</div>
+                                <div id="sw-label-1" class="text-[9px] text-gray-400">OFF</div>
+                            </div>
+                            <div id="sw-1" onclick="toggleSwitch(1)" class="toggle-track"><div class="toggle-thumb"></div></div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-black/75 border border-emerald-500/30 rounded-lg px-2.5 py-2">
+                            <div>
+                                <div class="font-orbitron font-bold text-xs text-white">GAMMA</div>
+                                <div id="sw-label-2" class="text-[9px] text-gray-400">OFF</div>
+                            </div>
+                            <div id="sw-2" onclick="toggleSwitch(2)" class="toggle-track"><div class="toggle-thumb"></div></div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-black/75 border border-emerald-500/30 rounded-lg px-2.5 py-2">
+                            <div>
+                                <div class="font-orbitron font-bold text-xs text-white">DELTA</div>
+                                <div id="sw-label-3" class="text-[9px] text-gray-400">OFF</div>
+                            </div>
+                            <div id="sw-3" onclick="toggleSwitch(3)" class="toggle-track"><div class="toggle-thumb"></div></div>
+                        </div>
                     </div>
-                    <div id="stage6MapFeedback" class="hidden text-center text-xs font-bold py-2 px-3 rounded-xl"></div>
                 </div>
 
-                <!-- ЧАСТИНА 6Б: Кодовий замок -->
-                <div id="stage6LockPart" class="hidden">
-                    <h2 class="font-orbitron text-lg sm:text-xl font-bold text-white mb-2">
-                        ЗЛАМ КОДОВОГО ЗАМКА
+                <div>
+                    <div id="stage4Feedback" class="hidden text-center text-[11px] font-bold py-1 px-2 rounded-lg mb-1.5"></div>
+                    <button onclick="checkSwitches()" class="spy-btn w-full py-2.5 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
+                        ⚡ СИНХРОНІЗУВАТИ МАТРИЦЮ
+                    </button>
+                </div>
+            </section>
+
+            <!-- ЕТАП 5: ОБМАНКА «РЕТРАНСЛЯТОР» + РАПТОВА ТРИВОГА 60 СЕК -->
+            <section id="screen-stage-5" class="hidden cyber-card rounded-xl p-4 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 5 / 9</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[ПОШУК СИГНАЛУ]</span>
+                    </div>
+                    <h2 class="font-orbitron text-sm sm:text-base font-bold text-white mb-2">
+                        ПОШУК РЕТРАНСЛЯТОРА
                     </h2>
                     <p class="text-xs text-emerald-100/90 leading-relaxed mb-3">
-                        Знайди закритий на <strong>кодовий замок</strong> бокс/сумку на другому поверсі. Розгадай 3 цифри, відкрий фізичний замок і вистав комбінацію нижче:
+                        Канали синхронізовано, але сигнал слабкий. Оглянь кімнати першого поверху — <strong>знайди прихований ретранслятор</strong> у приміщенні!
                     </p>
-
-                    <div class="bg-black/70 border border-amber-400/40 rounded-xl p-3.5 mb-4 text-xs space-y-1.5 text-amber-200">
-                        <div><strong>Цифра 1:</strong> Кількість поверхів у нашому штабі.</div>
-                        <div><strong>Цифра 2:</strong> Сума цифр номера нашої операції (1 + 8).</div>
-                        <div><strong>Цифра 3:</strong> Скільки автомобілів Toyota Prius у нашому автопарку.</div>
+                    <div class="bg-black/65 border border-emerald-500/30 rounded-lg p-3 text-center">
+                        <div class="text-[11px] text-emerald-400 animate-pulse font-bold mb-1">📡 СКАНУВАННЯ ПЕРИМЕТРА...</div>
+                        <div class="text-[10px] text-emerald-200/70">Перевір вітальню, кухню та полиці</div>
                     </div>
+                </div>
+                <button onclick="manualRelayFail()" class="w-full py-2.5 rounded-xl border border-emerald-500/40 text-emerald-300 text-xs hover:bg-emerald-500/10">
+                    🔍 РЕТРАНСЛЯТОР НЕ ЗНАЙДЕНО
+                </button>
+            </section>
 
-                    <div class="flex items-center justify-center gap-4 mb-4">
-                        <div class="flex flex-col items-center bg-black/80 border border-emerald-500/50 rounded-xl p-2 w-20">
-                            <button type="button" onclick="changeDial(0, 1)" class="text-emerald-400 hover:text-white text-lg font-bold py-1">▲</button>
-                            <div id="dial-0" class="font-orbitron text-3xl font-black text-white my-1">0</div>
-                            <button type="button" onclick="changeDial(0, -1)" class="text-emerald-400 hover:text-white text-lg font-bold py-1">▼</button>
-                        </div>
-                        <div class="flex flex-col items-center bg-black/80 border border-emerald-500/50 rounded-xl p-2 w-20">
-                            <button type="button" onclick="changeDial(1, 1)" class="text-emerald-400 hover:text-white text-lg font-bold py-1">▲</button>
-                            <div id="dial-1" class="font-orbitron text-3xl font-black text-white my-1">0</div>
-                            <button type="button" onclick="changeDial(1, -1)" class="text-emerald-400 hover:text-white text-lg font-bold py-1">▼</button>
-                        </div>
-                        <div class="flex flex-col items-center bg-black/80 border border-emerald-500/50 rounded-xl p-2 w-20">
-                            <button type="button" onclick="changeDial(2, 1)" class="text-emerald-400 hover:text-white text-lg font-bold py-1">▲</button>
-                            <div id="dial-2" class="font-orbitron text-3xl font-black text-white my-1">0</div>
-                            <button type="button" onclick="changeDial(2, -1)" class="text-emerald-400 hover:text-white text-lg font-bold py-1">▼</button>
-                        </div>
+            <!-- ЕТАП 6: WI-FI ПЕЛЕНГАЦІЯ ТА КОМПАС -->
+            <section id="screen-stage-6" class="hidden cyber-card rounded-xl p-4 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 6 / 9</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[ПЕЛЕНГАЦІЯ МАЯКА]</span>
                     </div>
+                    <h2 class="font-orbitron text-sm sm:text-base font-bold text-white mb-2">
+                        РАДІОПЕЛЕНГ ЧЕРЕЗ WI-FI
+                    </h2>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed mb-2.5">
+                        Сирену заглушено! Тепер запеленгуй точку евакуації спорядження:
+                    </p>
+                    <div class="bg-black/70 border border-amber-400/40 rounded-lg p-2.5 text-[11px] text-amber-200 space-y-1">
+                        <div>1. Відкрий <strong>Налаштування $\rightarrow$ Wi-Fi</strong> на своєму телефоні.</div>
+                        <div>2. Знайди серед доступних мереж маяк з <strong>азимутом</strong> у назві.</div>
+                        <div>3. Відкрий додаток <strong>Компас</strong>, стань на кухні за вказаним азимутом і оглянь висоту!</div>
+                    </div>
+                </div>
+                <button onclick="goToStage(7)" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
+                    🎒 ЗНАЙШЛА ЯКИЙСЬ РЮКЗАК!
+                </button>
+            </section>
 
-                    <div id="stage6LockFeedback" class="hidden text-center text-xs font-bold py-2 px-3 rounded-xl mb-3"></div>
-
-                    <button onclick="verifyLockDigits()" class="spy-btn w-full py-3.5 rounded-xl font-orbitron font-bold text-sm cursor-pointer">
-                        🔓 ВІДКРИТИ КОНТЕЙНЕР
+            <!-- ЕТАП 7: ДЗВІНОК ВІД NORTH-1 (СВЯТИЙ МИКОЛАЙ) + ТЕМРЯВА В РЮКЗАКУ -->
+            <section id="screen-stage-7" class="hidden cyber-card rounded-xl p-4 flex flex-col justify-between">
+                <!-- Вхідний виклик -->
+                <div id="nikolaiIncomingBox" class="my-auto text-center py-2">
+                    <div class="w-16 h-16 mx-auto mb-2.5 rounded-full bg-emerald-500/20 border-2 border-[#00ff88] flex items-center justify-center text-3xl shadow-[0_0_25px_rgba(0,255,136,0.4)]">
+                        🎅
+                    </div>
+                    <div class="text-[10px] text-amber-400 uppercase tracking-widest font-bold mb-0.5 animate-pulse">
+                        ВХІДНИЙ ВИКЛИК ПО ЗАХИЩЕНІЙ ЛІНІЇ...
+                    </div>
+                    <h2 class="font-orbitron text-lg font-black text-white text-glow mb-0.5">
+                        NORTH-1 // СВ. МИКОЛАЙ
+                    </h2>
+                    <div class="text-[10px] text-emerald-300/80 mb-5">
+                        Командир спецвідділу «6 грудня» • Позивний: Чудотворець
+                    </div>
+                    <button onclick="answerNikolaiCall()" class="call-ring-btn w-full py-3.5 rounded-full bg-[#00ff88] text-black font-orbitron font-black text-xs sm:text-sm tracking-wider cursor-pointer">
+                        📞 ПІДНЯТИ СЛУХАВКУ
                     </button>
                 </div>
 
-                <!-- ЧАСТИНА 6В: Фінальний твіст «Апаратура застаріла» -->
-                <div id="stage6FinalRevealPart" class="hidden">
-                    <div class="bg-rose-950/60 border border-rose-500 rounded-xl p-3.5 mb-4">
-                        <div class="font-orbitron font-bold text-xs sm:text-sm text-rose-400 mb-1">
-                            ⚠️ ПОМИЛКА СУМІСНОСТІ: АПАРАТУРА ЗАСТАРІЛА!
+                <!-- Діалог -->
+                <div id="nikolaiDialogueBox" class="hidden flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 border-b border-emerald-500/30 pb-2 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-[#00ff88] flex items-center justify-center text-base">🎅</div>
+                            <div>
+                                <div class="font-orbitron font-bold text-xs text-white">NORTH-1 (Святий Миколай)</div>
+                                <div class="text-[9px] text-[#00ff88]">● У мережі // Спецвідділ «6 грудня»</div>
+                            </div>
                         </div>
-                        <p class="text-xs text-rose-100 leading-relaxed">
-                            Твій поточний пристрій застарів і не підтримує <strong>Квантовий оптичний фільтр</strong> від командування NORTH-1! Тобі доведеться негайно залутати новий девайс!
+
+                        <div id="nikolaiChatMessages" class="space-y-2 text-[11px] leading-snug">
+                            <div class="bg-black/75 border border-emerald-500/35 rounded-xl rounded-tl-none p-2.5 text-emerald-100">
+                                «На зв'язку <strong>NORTH-1</strong> — так, це Святий Миколай! Мій офіційний вихід 6 грудня, але заради твого 26-річчя я підключився раніше. Як там обстановка?»
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="nikolaiActionBtns" class="mt-2 space-y-1.5">
+                        <button onclick="nikolaiReplyFoundBag()" class="spy-btn w-full py-2.5 px-3 rounded-xl text-[11px] font-bold text-left cursor-pointer">
+                            💬 «Знайшла рюкзак на холодильнику!»
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ЕТАП 8: TOYOTA PRIUS + FM-ЧАСТОТА (104.8 MHz) -->
+            <section id="screen-stage-8" class="hidden cyber-card rounded-xl p-3.5 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold">ЕТАП 8 / 9</span>
+                        <span class="text-[10px] text-amber-400 font-bold">[ШИФРУВАЛЬНИК // PRIUS]</span>
+                    </div>
+
+                    <!-- Крок 8А: Питання про авто -->
+                    <div id="priusStep1">
+                        <h2 class="font-orbitron text-sm font-bold text-white mb-2">АКТИВАЦІЯ ШИФРУВАЛЬНИКА</h2>
+                        <p class="text-xs text-emerald-100/90 leading-relaxed mb-4">
+                            Чудово, це <strong>шифрувальник до ретранслятора</strong>! Його потрібно налаштувати з об'єкта, в якому є потужні FM-модулі. Можливо, у тебе є авто?
+                        </p>
+                        <button onclick="priusConfirmCar()" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
+                            🚗 ТАК, У МЕНЕ Є TOYOTA PRIUS!
+                        </button>
+                    </div>
+
+                    <!-- Крок 8Б: Інструкція вставити USB -->
+                    <div id="priusStep2" class="hidden">
+                        <h2 class="font-orbitron text-sm font-bold text-white mb-2">ПІДКЛЮЧЕННЯ ДО БОРТУ</h2>
+                        <p class="text-xs text-emerald-100/90 leading-relaxed mb-4">
+                            Чудово! Вийди на парковку і встав шифрувальник (флешку) в авто — сподіваюсь, у твоєму Prius є сучасне обладнання з <strong>USB-виходами</strong>, щоб запустити програму!
+                        </p>
+                        <button onclick="priusUsbInserted()" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
+                            🔌 ВСЕ ГОТОВО, ФЛЕШКА НА МІСЦІ
+                        </button>
+                    </div>
+
+                    <!-- Крок 8В: Тюнер частоти -->
+                    <div id="priusStep3" class="hidden">
+                        <p class="text-[11px] text-emerald-100/90 leading-snug mb-2">
+                            Запусти трек із флешки в машині, послухай <strong>частоту на репіті</strong> та вистав її на тюнері нижче:
+                        </p>
+                        <div class="bg-black/80 border border-emerald-500/35 rounded-lg p-2.5 mb-2">
+                            <div class="flex items-baseline justify-between mb-1">
+                                <span class="text-[10px] text-emerald-400/70">ЧАСТОТА FM:</span>
+                                <span id="freqValueDisplay" class="font-orbitron text-xl font-black text-amber-400 text-glow-amber">94.0 MHz</span>
+                            </div>
+                            <div class="w-full h-10 bg-[#020806] border border-emerald-500/20 rounded overflow-hidden mb-2 flex items-center">
+                                <svg viewBox="0 0 300 40" class="w-full h-full">
+                                    <path id="wavePath" d="M 0 20 Q 75 4, 150 20 T 300 20" fill="none" stroke="#ffb000" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <input type="range" id="freqSlider" min="87.5" max="108.0" step="0.1" value="94.0" oninput="updateFrequency(this.value)" class="freq-slider">
+                        </div>
+                        <div id="stage8Feedback" class="hidden text-center text-[11px] font-bold py-1 px-2 rounded-lg mb-1.5"></div>
+                        <button onclick="verifyPriusFreq()" class="spy-btn w-full py-2.5 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
+                            📡 ПІДТВЕРДИТИ ЧАСТОТУ
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ЕТАП 9: СМС ВІД МИКОЛАЯ + ФІНАЛЬНИЙ КЕЙС НА 2 ПОВЕРСІ -->
+            <section id="screen-stage-9" class="hidden cyber-card rounded-xl p-3.5 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400 text-amber-300 text-[10px] font-bold">ЕТАП 9 / 9 // ФІНАЛ</span>
+                        <span class="text-[10px] text-[#00ff88] font-bold">[SMS ОТРИМАНО]</span>
+                    </div>
+
+                    <!-- Вхідне СМС від Святого Миколая -->
+                    <div class="bg-emerald-950/60 border border-[#00ff88]/60 rounded-lg p-2.5 mb-2">
+                        <div class="flex items-center justify-between text-[9px] text-[#00ff88] font-bold mb-0.5">
+                            <span>📩 SMS: NORTH-1 (СВЯТИЙ МИКОЛАЙ)</span>
+                            <span>ЩОЙНО</span>
+                        </div>
+                        <p class="text-[11px] text-white leading-snug">
+                            «Чудово, я бачу радар! Я залишив тобі <strong>додаткове обладнання у підлокітнику авто</strong> — обов'язково забери, воно тобі знадобиться!»
                         </p>
                     </div>
 
-                    <div class="bg-black/85 border-2 border-amber-400 rounded-xl p-4 mb-4 shadow-[0_0_20px_rgba(255,176,0,0.2)]">
-                        <div class="text-[10px] text-amber-400 uppercase tracking-widest font-bold mb-1">
-                            📍 КООРДИНАТИ ГОЛОВНОГО СПЕЦВАНТАЖУ:
-                        </div>
-                        <div id="finalHidingSpotText" class="text-sm font-bold text-white leading-snug">
-                            [МІСЦЕ СХОВАНКИ АЙФОНА — ЗМІНИ У НАЛАШТУВАННЯХ ADMIN ВНИЗУ]. Розпакуй кейс і введи фінальний код активації:
-                        </div>
+                    <!-- Координати головного комп'ютера -->
+                    <div class="bg-black/80 border border-amber-400/60 rounded-lg p-2.5 mb-2">
+                        <div class="text-[9px] text-amber-400 uppercase font-bold mb-0.5">📍 ГОЛОВНИЙ СПЕЦВАНТАЖ:</div>
+                        <p id="finalHidingSpotText" class="text-[11px] text-emerald-100 leading-snug">
+                            Знайди головний комп'ютер <strong>під ліжком у районі робочої зони на другому поверсі</strong> — він у коробці! Знешкоджувати не треба, бо це ж новий <strong>iPhone 18 Pro Max</strong>! Введи код із коробки нижче:
+                        </p>
                     </div>
-
-                    <form onsubmit="verifyFinalCode(event)" class="space-y-3">
-                        <input 
-                            type="text" 
-                            id="finalCodeInput" 
-                            autocomplete="off"
-                            placeholder="ФІНАЛЬНИЙ КОД..."
-                            class="spy-input w-full px-4 py-3.5 rounded-xl text-center font-orbitron text-lg tracking-widest uppercase"
-                        >
-                        <div id="stage6FinalFeedback" class="hidden text-center text-xs font-bold py-2 px-3 rounded-xl"></div>
-                        <button type="submit" class="spy-btn w-full py-4 rounded-xl font-orbitron font-bold text-sm sm:text-base cursor-pointer">
-                            🏆 АКТИВУВАТИ НОВИЙ АРТЕФАКТ
-                        </button>
-                    </form>
                 </div>
+
+                <form onsubmit="verifyFinalCode(event)" class="space-y-1.5">
+                    <input type="text" id="finalCodeInput" autocomplete="off" placeholder="КОД АРТЕФАКТУ..." class="spy-input w-full px-3 py-2 rounded-lg text-center font-orbitron text-base tracking-widest uppercase">
+                    <div id="stage9Feedback" class="hidden text-center text-[11px] font-bold py-1 px-2 rounded-lg"></div>
+                    <button type="submit" class="spy-btn w-full py-2.5 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
+                        🏆 АКТИВУВАТИ IPHONE 18 PRO MAX
+                    </button>
+                </form>
             </section>
 
             <!-- ЕКРАН ПЕРЕМОГИ -->
-            <section id="screen-victory" class="hidden cyber-card rounded-2xl p-5 sm:p-6 text-center border-[#00ff88]">
-                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-emerald-500/20 border-2 border-[#00ff88] flex items-center justify-center text-4xl shadow-[0_0_30px_rgba(0,255,136,0.45)]">
-                    👑
+            <section id="screen-victory" class="hidden cyber-card rounded-xl p-4 text-center flex flex-col justify-between border-[#00ff88]">
+                <div>
+                    <div class="w-14 h-14 mx-auto mb-2 rounded-full bg-emerald-500/20 border-2 border-[#00ff88] flex items-center justify-center text-3xl shadow-[0_0_25px_rgba(0,255,136,0.45)]">
+                        👑
+                    </div>
+                    <div class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-[#00ff88] text-[10px] font-bold mb-1.5">
+                        З ДНЕМ НАРОДЖЕННЯ ТА СВ. МИКОЛАЄМ!
+                    </div>
+                    <h2 class="font-orbitron text-lg font-black text-white text-glow mb-1.5">
+                        МІСІЮ ВИКОНАНО НА 100%!
+                    </h2>
+                    <p class="text-[11px] text-emerald-100/90 leading-snug mb-2.5">
+                        Сектор 60169 захищено, <strong>NORTH-1 (Святий Миколай)</strong> передає вітання, а «додаткове обладнання» з підлокітника Prius — це якраз захист для твого новенького <strong>iPhone 18 Pro Max</strong>!
+                    </p>
+                    <div class="bg-black/75 border border-amber-400/40 rounded-lg p-2.5 text-left text-[10px] space-y-1">
+                        <div class="text-amber-400 font-orbitron font-bold">⚡ ТТХ НОВОГО ДЕВАЙСА:</div>
+                        <div class="text-emerald-100">• <strong>Оптичний зум 8x</strong> — для найскладніших шифрів</div>
+                        <div class="text-emerald-100">• <strong>Камери 48 МП + LiDAR</strong> — ідеальні фото будь-де</div>
+                        <div class="text-emerald-100">• <strong>Максимальна батарея</strong> — на всі майбутні пригоди</div>
+                    </div>
                 </div>
-
-                <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-[#00ff88] text-xs font-bold tracking-widest mb-2">
-                    З ДНЕМ НАРОДЖЕННЯ, АГЕНТЕ!
-                </div>
-
-                <h2 class="font-orbitron text-xl sm:text-2xl font-black text-white text-glow mb-2">
-                    МІСІЮ ВИКОНАНО НА 100%!
-                </h2>
-
-                <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed mb-4">
-                    Сектор 60169 зачищено, NORTH-1 схвалює твою роботу, а той «загадковий оптичний фільтр» із кріо-камери — це якраз захисне скло для твого новенького <strong>iPhone 18 Pro Max</strong>!
-                </p>
-
-                <div class="bg-black/70 border border-amber-400/40 rounded-xl p-4 text-left text-xs space-y-2 mb-5">
-                    <div class="text-amber-400 font-orbitron font-bold">⚡ ТТХ ТВОГО НОВОГО ІНСТРУМЕНТУ:</div>
-                    <div class="text-emerald-100">• <strong>Оптичний зум 8x</strong> — розгледиш найдрібніші шифри на будь-якому квесті</div>
-                    <div class="text-emerald-100">• <strong>Камери 48 МП + LiDAR</strong> — ідеальні кадри в будь-якому освітленні</div>
-                    <div class="text-emerald-100">• <strong>Максимальна автономність</strong> — жодна місія не перерветься через батарею</div>
-                </div>
-
-                <button onclick="resetFullGame()" class="text-xs text-emerald-400/60 hover:text-emerald-300 underline">
+                <button onclick="resetFullGame()" class="text-[10px] text-emerald-400/60 hover:text-emerald-300 underline mt-2">
                     Скинути прогрес терміналу
                 </button>
             </section>
 
         </main>
 
-        <!-- НИЖНІЙ КОЛОНТИТУЛ + КНОПКА ADMIN -->
-        <footer class="mt-4 pt-2 flex items-center justify-between text-[10px] text-emerald-500/50">
-            <div>OPS-18 // SECTOR_60169</div>
-            <button onclick="openAdminModal()" class="px-2.5 py-1 rounded-lg border border-emerald-500/25 hover:border-emerald-500/60 hover:text-emerald-300 transition">
+        <!-- НИЖНІЙ КОЛОНТИТУЛ + ADMIN -->
+        <footer class="flex items-center justify-between text-[9px] text-emerald-500/50 shrink-0">
+            <div>NORTH-1 // SECTOR 60169</div>
+            <button onclick="openAdminModal()" class="px-2 py-0.5 rounded border border-emerald-500/25 hover:border-emerald-500/60 hover:text-emerald-300 transition">
                 [⚙ ADMIN]
             </button>
         </footer>
     </div>
 
-    <!-- МОДАЛЬНЕ ВІКНО РАПТОВОЇ ТРИВОГИ (СПРАЦЬОВУЄ ПОСЕРЕД ЕТАПУ 3!) -->
-    <div id="ambushAlarmModal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="cyber-card rounded-2xl w-full max-w-md p-5 sm:p-6 border-rose-500">
-            <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-lg bg-rose-500/25 border border-rose-500 text-rose-300 text-xs font-bold animate-pulse">
-                    🚨 КРИТИЧНА ТРИВОГА!
+    <!-- МОДАЛЬНЕ ВІКНО: РАПТОВА ТРИВОГА 60 СЕКУНД (ВАГИ 500 г) -->
+    <div id="ambushAlarmModal" class="hidden fixed inset-0 z-50 bg-black/94 backdrop-blur-md flex items-center justify-center p-3">
+        <div class="cyber-card rounded-xl w-full max-w-md p-4 border-rose-500">
+            <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded bg-rose-500/30 border border-rose-500 text-rose-200 text-[10px] font-bold animate-pulse">
+                    🚨 АЛЯРМ! ДАТЧИК РУХУ!
                 </span>
                 <span id="modalAlarmTimer" class="font-orbitron font-black text-2xl text-[#ff2a55] text-glow-red">
-                    00:30
+                    01:00
                 </span>
             </div>
 
-            <h3 class="font-orbitron text-lg sm:text-xl font-black text-white text-glow-red mb-2">
-                НА ОБ'ЄКТ ВИЇХАЛА ГРУПА ПЕРЕХОПЛЕННЯ!
+            <h3 class="font-orbitron text-base font-black text-white text-glow-red mb-1.5">
+                ПО ТЕБЕ ВЖЕ ВИЇХАЛИ!
             </h3>
 
-            <p class="text-xs sm:text-sm text-rose-100 leading-relaxed mb-3">
-                Під час перевірки спорядження спрацював датчик периметра! <strong>Час скручено до 30 секунд!</strong>
+            <p class="text-xs text-rose-100 leading-snug mb-2.5">
+                Ти зачепила датчик периметра під час пошуку! Сигналізація волає на весь сектор. Залишилось <strong>60 секунд</strong>!
             </p>
 
-            <div class="bg-black/80 border border-rose-500/60 rounded-xl p-3.5 mb-4 text-xs text-amber-200 leading-relaxed">
-                <strong>ТЕРМІНОВО:</strong> Знайди у рюкзаку картку <strong>«ГЛУШНИК»</strong> (або дзеркальце/червоний фільтр поруч) і введи 4 цифри нижче, щоб заглушити маячок!
+            <div class="bg-black/85 border border-rose-500/70 rounded-lg p-3 mb-3 text-xs text-amber-200 leading-snug">
+                <strong>ЯК ЗАГЛУШИТИ СИРЕНУ:</strong><br>
+                Біжи на кухню і поклади на <strong>кухонні ваги вантаж рівно 500 г (±50 г)</strong>, щоб обманути сенсор тиску, після чого одразу тисни кнопку нижче!
             </div>
 
-            <div id="fallbackMathBox" class="hidden bg-amber-500/15 border border-amber-400 rounded-xl p-3 mb-3 text-xs text-amber-200">
-                ⚠️ <strong>ЧАС ВИЙШОВ!</strong> Введи код із картки ГЛУШНИК АБО розв'яжи резервне рівняння: <span class="font-bold text-white text-sm">(15 × 4) + 18 = ?</span>
-            </div>
-
-            <form onsubmit="verifyAmbushJammer(event)" class="space-y-3">
-                <input 
-                    type="text" 
-                    id="ambushCodeInput" 
-                    autocomplete="off"
-                    placeholder="КОД ГЛУШНИКА..."
-                    class="spy-input w-full px-4 py-3.5 rounded-xl text-center font-orbitron text-xl tracking-widest uppercase"
-                >
-                <div id="ambushFeedback" class="hidden text-center text-xs font-bold py-2 px-3 rounded-xl"></div>
-                <button type="submit" class="spy-btn-red w-full py-3.5 rounded-xl font-orbitron font-bold text-sm cursor-pointer">
-                    🛡️ ЗАГЛУШИТИ СИГНАЛ ТРИВОГИ
+            <div class="flex gap-2">
+                <button type="button" onclick="openHelpModal()" class="px-3 py-3 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-300 font-bold text-xs shrink-0">
+                    ? ГЕТЬ НЕ ПОНЯВ
                 </button>
-            </form>
+                <button type="button" onclick="disarmScaleAlarm()" class="spy-btn-red flex-1 py-3 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
+                    ✅ ГОТОВО (500 г НА ВАГАХ)
+                </button>
+            </div>
         </div>
     </div>
 
-    <!-- МОДАЛЬНЕ ВІКНО НАЛАШТУВАНЬ (ДЛЯ ОРГАНІЗАТОРА) -->
-    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div class="cyber-card rounded-2xl w-full max-w-md p-5 my-8">
-            <div class="flex items-center justify-between border-b border-emerald-500/30 pb-3 mb-4">
-                <h3 class="font-orbitron font-bold text-base text-amber-400">
-                    ⚙ ПАНЕЛЬ ОРГАНІЗАТОРА
-                </h3>
-                <button onclick="closeAdminModal()" class="text-emerald-400 hover:text-white text-xl font-bold px-2">✕</button>
+    <!-- МОДАЛЬНЕ ВІКНО: «ГЕТЬ НЕ ПОНЯВ» (ПІДКАЗКА ДЛЯ ПОТОЧНОГО ЕТАПУ) -->
+    <div id="helpModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="cyber-card rounded-xl w-full max-w-md p-4 border-amber-400">
+            <div class="flex items-center justify-between border-b border-amber-400/30 pb-2 mb-3">
+                <h3 class="font-orbitron font-bold text-sm text-amber-400">💡 ПІДКАЗКА ШТАБУ</h3>
+                <button onclick="closeHelpModal()" class="text-amber-300 text-lg font-bold px-1">✕</button>
+            </div>
+            <p id="helpModalText" class="text-xs text-emerald-100 leading-relaxed mb-4">
+                Завантаження підказки...
+            </p>
+            <button onclick="closeHelpModal()" class="spy-btn w-full py-2.5 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
+                ЗРОЗУМІЛО, ПРАЦЮЮ ДАЛІ
+            </button>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО: ADMIN ПАНЕЛЬ -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-3 overflow-y-auto">
+        <div class="cyber-card rounded-xl w-full max-w-md p-4 my-4">
+            <div class="flex items-center justify-between border-b border-emerald-500/30 pb-2 mb-3">
+                <h3 class="font-orbitron font-bold text-sm text-amber-400">⚙ НАЛАШТУВАННЯ ОРГАНІЗАТОРА</h3>
+                <button onclick="closeAdminModal()" class="text-emerald-400 text-lg font-bold px-1">✕</button>
             </div>
 
-            <div class="space-y-3 text-xs">
+            <div class="space-y-2.5 text-[11px]">
                 <div>
-                    <label class="block text-amber-300 font-bold mb-1">Затримка до тривоги на Етапі 3 (сек):</label>
-                    <input type="number" min="5" max="120" id="adminAmbushDelay" class="spy-input w-full px-3 py-2 rounded-lg font-bold">
+                    <label class="block text-amber-300 font-bold mb-0.5">Код у втулці туалетного паперу (Етап 2 і 3):</label>
+                    <input type="text" id="adminTubeCode" class="spy-input w-full px-2.5 py-1.5 rounded font-bold uppercase">
                 </div>
-
                 <div>
-                    <label class="block text-amber-300 font-bold mb-1">Код глушника при тривозі (Етап 3):</label>
-                    <input type="text" id="adminAlertCode" class="spy-input w-full px-3 py-2 rounded-lg uppercase font-bold">
+                    <label class="block text-amber-300 font-bold mb-0.5">Слово з азбуки Морзе на Surface Pro 4 (Етап 3):</label>
+                    <input type="text" id="adminMorseCode" class="spy-input w-full px-2.5 py-1.5 rounded font-bold uppercase">
                 </div>
-
                 <div>
-                    <label class="block text-amber-300 font-bold mb-1">Код із тактичного рюкзака (Етап 3):</label>
-                    <input type="text" id="adminBackpackCode" class="spy-input w-full px-3 py-2 rounded-lg uppercase font-bold">
+                    <label class="block text-amber-300 font-bold mb-0.5">Затримка до сирени при пошуку ретранслятора, сек (Етап 5):</label>
+                    <input type="number" min="5" max="120" id="adminAmbushDelay" class="spy-input w-full px-2.5 py-1.5 rounded font-bold">
                 </div>
-
                 <div>
-                    <label class="block text-amber-300 font-bold mb-1">Серійний код на захисному склі (Етап 4):</label>
-                    <input type="text" id="adminFilterCode" class="spy-input w-full px-3 py-2 rounded-lg uppercase font-bold">
+                    <label class="block text-amber-300 font-bold mb-0.5">Частота в Toyota Prius, MHz (Етап 8):</label>
+                    <input type="number" step="0.1" min="87.5" max="108.0" id="adminFreq" class="spy-input w-full px-2.5 py-1.5 rounded font-bold">
                 </div>
-
                 <div>
-                    <label class="block text-amber-300 font-bold mb-1">Частота радіо в Prius, MHz (Етап 5):</label>
-                    <input type="number" step="0.1" min="87.5" max="108.0" id="adminFreq" class="spy-input w-full px-3 py-2 rounded-lg font-bold">
+                    <label class="block text-amber-300 font-bold mb-0.5">Текст координат схованки iPhone (Етап 9):</label>
+                    <textarea id="adminHidingSpot" rows="2" class="spy-input w-full px-2.5 py-1.5 rounded"></textarea>
                 </div>
-
                 <div>
-                    <label class="block text-amber-300 font-bold mb-1">Код із флешки/ефіру Prius (Етап 5):</label>
-                    <input type="text" id="adminPriusCode" class="spy-input w-full px-3 py-2 rounded-lg uppercase font-bold">
-                </div>
-
-                <div>
-                    <label class="block text-amber-300 font-bold mb-1">Код на замку на 2-му поверсі, 3 цифри (Етап 6):</label>
-                    <input type="text" maxlength="3" id="adminLockCode" class="spy-input w-full px-3 py-2 rounded-lg font-bold">
-                </div>
-
-                <div>
-                    <label class="block text-amber-300 font-bold mb-1">Підказка схованки з iPhone 18 Pro Max (Етап 6):</label>
-                    <textarea id="adminHidingSpot" rows="2" class="spy-input w-full px-3 py-2 rounded-lg"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-amber-300 font-bold mb-1">Фінальний код активації (Етап 6):</label>
-                    <input type="text" id="adminFinalCode" class="spy-input w-full px-3 py-2 rounded-lg uppercase font-bold">
+                    <label class="block text-amber-300 font-bold mb-0.5">Фінальний код із коробки iPhone (Етап 9):</label>
+                    <input type="text" id="adminFinalCode" class="spy-input w-full px-2.5 py-1.5 rounded font-bold uppercase">
                 </div>
             </div>
 
-            <div class="flex flex-col gap-2 mt-5 pt-4 border-t border-emerald-500/30">
-                <button onclick="saveAdminSettings()" class="spy-btn w-full py-2.5 rounded-xl font-bold cursor-pointer">
-                    💾 ЗБЕРЕГТИ НАЛАШТУВАННЯ
+            <div class="flex flex-col gap-2 mt-4 pt-3 border-t border-emerald-500/30">
+                <button onclick="saveAdminSettings()" class="spy-btn w-full py-2 rounded-lg font-bold text-xs cursor-pointer">
+                    💾 ЗБЕРЕГТИ
                 </button>
-                <button onclick="resetFullGame(); closeAdminModal();" class="w-full py-2 rounded-xl border border-rose-500/40 text-rose-400 hover:bg-rose-500/10 text-xs">
-                    🔄 Скинути гру на початок (для тесту)
+                <button onclick="resetFullGame(); closeAdminModal();" class="w-full py-1.5 rounded-lg border border-rose-500/40 text-rose-400 text-[11px]">
+                    🔄 Скинути гру на початок
                 </button>
             </div>
         </div>
@@ -846,43 +723,28 @@
 
     <script>
         const DEFAULT_SETTINGS = {
-            ambushDelaySec: 18,
-            alertCode: '9118',
-            backpackCode: '4812',
-            commandFilterCode: 'N1-2026',
+            tubeCode: '427',
+            morseCode: 'BAG',
+            ambushDelaySec: 25,
             targetFreq: 104.8,
-            priusRadioCode: '739',
-            lockCode: '292',
-            hidingSpot: '[МІСЦЕ СХОВАНКИ АЙФОНА — ЗМІНИ У НАЛАШТУВАННЯХ ADMIN ВНИЗУ]. Розпакуй секретний кейс і введи фінальний код активації:',
+            hidingSpot: 'Знайди головний комп\'ютер під ліжком у районі робочої зони на другому поверсі — він у коробці! Знешкоджувати не треба, бо це ж новий iPhone 18 Pro Max! Введи код із коробки нижче:',
             finalCode: '18PRO'
         };
 
         const STAGE1_QUESTIONS = [
             {
-                q: "Де відбувалися події вашої останньої великої «операції» (GTA VI)?",
-                options: [
-                    "Ліберті-Сіті",
-                    "Вайс-Сіті (штат Леоніда)",
-                    "Лос-Сантос"
-                ],
+                q: "Скільки років виповнюється головному оперативнику в Секторі 60169?",
+                options: ["24 роки", "26 років", "28 років"],
                 correctIndex: 1
             },
             {
-                q: "Головне правило елітного оперативника під прикриттям?",
-                options: [
-                    "Йти напролом зі шумом",
-                    "Стелс-режим без виявлення",
-                    "Увімкнути всі прожектори"
-                ],
-                correctIndex: 1
+                q: "Головне правило елітного агента під прикриттям?",
+                options: ["Стелс-режим без виявлення", "Йти напролом зі шумом", "Увімкнути всі прожектори"],
+                correctIndex: 0
             },
             {
-                q: "Яка легенда прикриває вашу базу в Секторі 60169?",
-                options: [
-                    "Секретна лабораторія",
-                    "Звичайні мешканці, які просто купили 75\" ТВ і пройшли гру",
-                    "Бункер виживання"
-                ],
+                q: "Хто керує цією спецоперацією під позивним NORTH-1?",
+                options: ["Невідомий хакер", "Святий Миколай (Спецвідділ «6 грудня»)", "Сусід зверху"],
                 correctIndex: 1
             }
         ];
@@ -891,7 +753,6 @@
         let currentStage = 0;
         let currentQuestionIdx = 0;
         let switchesState = [false, false, false, false];
-        let dialState = [0, 0, 0];
 
         let totalSeconds = 30 * 60;
         let savedNormalSeconds = 30 * 60;
@@ -899,6 +760,7 @@
         let ambushTriggered = false;
         let ambushTimeout = null;
         let timerInterval = null;
+        let sirenInterval = null;
         let ringInterval = null;
 
         let audioEnabled = false;
@@ -914,20 +776,14 @@
 
         function toggleAudio() {
             audioEnabled = !audioEnabled;
-            const icon = document.getElementById('soundIcon');
-            const label = document.getElementById('soundLabel');
+            document.getElementById('soundIcon').textContent = audioEnabled ? '🔊' : '🔇';
             if (audioEnabled) {
                 initAudio();
-                icon.textContent = '🔊';
-                label.textContent = 'ЗВУК: УВІМК';
                 playTone(880, 0.08, 'sine');
-            } else {
-                icon.textContent = '🔇';
-                label.textContent = 'ЗВУК: ВИМК';
             }
         }
 
-        function playTone(freq, duration = 0.08, type = 'sine', vol = 0.08) {
+        function playTone(freq, duration = 0.08, type = 'sine', vol = 0.09) {
             if (!audioEnabled) return;
             try {
                 initAudio();
@@ -945,33 +801,47 @@
         }
 
         function playSuccess() {
-            playTone(523.25, 0.09, 'triangle');
-            setTimeout(() => playTone(659.25, 0.09, 'triangle'), 100);
-            setTimeout(() => playTone(1046.5, 0.22, 'triangle'), 200);
+            playTone(523.25, 0.08, 'triangle');
+            setTimeout(() => playTone(659.25, 0.08, 'triangle'), 90);
+            setTimeout(() => playTone(1046.5, 0.2, 'triangle'), 180);
         }
 
         function playError() {
-            playTone(170, 0.14, 'sawtooth', 0.1);
-            setTimeout(() => playTone(130, 0.2, 'sawtooth', 0.1), 150);
+            playTone(170, 0.14, 'sawtooth', 0.11);
+            setTimeout(() => playTone(130, 0.2, 'sawtooth', 0.11), 150);
         }
 
-        function playSirenBurst() {
-            if (!audioEnabled) return;
-            playTone(760, 0.25, 'sawtooth', 0.13);
-            setTimeout(() => playTone(510, 0.25, 'sawtooth', 0.13), 260);
-            setTimeout(() => playTone(760, 0.25, 'sawtooth', 0.13), 520);
-            setTimeout(() => playTone(510, 0.3, 'sawtooth', 0.13), 780);
+        // Безперервна сирена на весь час червоної тривоги
+        function startContinuousSiren() {
+            stopContinuousSiren();
+            const beep = () => {
+                if (!audioEnabled) {
+                    audioEnabled = true;
+                    document.getElementById('soundIcon').textContent = '🔊';
+                }
+                playTone(820, 0.28, 'sawtooth', 0.16);
+                setTimeout(() => playTone(540, 0.28, 'sawtooth', 0.16), 300);
+            };
+            beep();
+            sirenInterval = setInterval(beep, 650);
+        }
+
+        function stopContinuousSiren() {
+            if (sirenInterval) {
+                clearInterval(sirenInterval);
+                sirenInterval = null;
+            }
         }
 
         function startRingtone() {
             stopRingtone();
             const chime = () => {
-                playTone(659.25, 0.12, 'sine', 0.09);
-                setTimeout(() => playTone(880, 0.15, 'sine', 0.09), 140);
-                setTimeout(() => playTone(1174.66, 0.25, 'sine', 0.09), 300);
+                playTone(659.25, 0.12, 'sine', 0.1);
+                setTimeout(() => playTone(880, 0.15, 'sine', 0.1), 140);
+                setTimeout(() => playTone(1174.66, 0.25, 'sine', 0.1), 300);
             };
             chime();
-            ringInterval = setInterval(chime, 2400);
+            ringInterval = setInterval(chime, 2200);
         }
 
         function stopRingtone() {
@@ -988,11 +858,6 @@
                 if (totalSeconds > 0) {
                     totalSeconds--;
                     updateTimerDisplay();
-                    if (isAlertActive && totalSeconds <= 10) {
-                        playTone(960, 0.05, 'square', 0.05);
-                    }
-                } else if (isAlertActive) {
-                    document.getElementById('fallbackMathBox').classList.remove('hidden');
                 }
             }, 1000);
         }
@@ -1007,42 +872,50 @@
             }
         }
 
-        function showScreen(stageNum) {
+        function goToStage(stageNum) {
             currentStage = stageNum;
             const screens = [
-                'screen-intro', 'screen-stage-1', 'screen-stage-2', 
-                'screen-stage-3', 'screen-stage-4', 'screen-stage-5', 
-                'screen-stage-6', 'screen-victory'
+                'screen-intro', 'screen-stage-1', 'screen-stage-2', 'screen-stage-3',
+                'screen-stage-4', 'screen-stage-5', 'screen-stage-6', 'screen-stage-7',
+                'screen-stage-8', 'screen-stage-9', 'screen-victory'
             ];
             screens.forEach(id => document.getElementById(id).classList.add('hidden'));
 
             if (stageNum === 0) {
                 document.getElementById('screen-intro').classList.remove('hidden');
-                updateHUD(0, 'СТАТУС: ОЧІКУВАННЯ АГЕНТА');
-            } else if (stageNum >= 1 && stageNum <= 6) {
+                updateHUD(0, 'ОЧІКУВАННЯ ПІДКЛЮЧЕННЯ');
+            } else if (stageNum >= 1 && stageNum <= 9) {
                 document.getElementById(`screen-stage-${stageNum}`).classList.remove('hidden');
-                updateHUD(stageNum, `АКТИВНИЙ ЕТАП ${stageNum}`);
-            } else if (stageNum === 7) {
+                updateHUD(stageNum, `АКТИВНИЙ ЕТАП ${stageNum} З 9`);
+            } else if (stageNum === 10) {
                 document.getElementById('screen-victory').classList.remove('hidden');
-                updateHUD(6, 'МІСІЮ ЗАВЕРШЕНО');
+                updateHUD(9, 'МІСІЮ ЗАВЕРШЕНО');
                 launchConfetti();
             }
 
-            if (stageNum === 3 && !ambushTriggered) {
-                scheduleMidTaskAmbush();
+            if (stageNum === 3) {
+                document.getElementById('hintPwdSpan').textContent = settings.tubeCode;
             }
 
-            if (stageNum === 4) {
+            if (stageNum === 5 && !ambushTriggered) {
+                scheduleRelayAmbush();
+            }
+
+            if (stageNum === 7) {
                 startRingtone();
             } else {
                 stopRingtone();
             }
+
+            if (stageNum === 9) {
+                document.getElementById('finalHidingSpotText').textContent = settings.hidingSpot;
+            }
         }
 
         function updateHUD(step, label) {
-            const pct = Math.round((step / 6) * 100);
+            const pct = Math.round((step / 9) * 100);
             document.getElementById('progressBar').style.width = `${pct}%`;
-            document.getElementById('progressStepCount').textContent = `${step} / 6`;
+            document.getElementById('progressStepCount').textContent = `${step} / 9`;
             document.getElementById('progressLabel').textContent = label;
         }
 
@@ -1053,9 +926,10 @@
             startTimerLoop();
             currentQuestionIdx = 0;
             renderStage1Question();
-            showScreen(1);
+            goToStage(1);
         }
 
+        // ЕТАП 1: ПИТАННЯ
         function renderStage1Question() {
             const qData = STAGE1_QUESTIONS[currentQuestionIdx];
             document.getElementById('qCounter').textContent = `ПИТАННЯ ${currentQuestionIdx + 1} ІЗ ${STAGE1_QUESTIONS.length}`;
@@ -1066,7 +940,7 @@
             qData.options.forEach((optText, idx) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'w-full text-left p-3.5 rounded-xl bg-black/75 border border-emerald-500/35 hover:border-[#00ff88] hover:bg-emerald-500/15 text-xs sm:text-sm text-emerald-50 transition flex items-center gap-3';
+                btn.className = 'w-full text-left p-2.5 rounded-lg bg-black/75 border border-emerald-500/35 hover:border-[#00ff88] text-xs text-emerald-50 flex items-center gap-2';
                 btn.innerHTML = `<span class="font-orbitron font-bold text-[#00ff88]">[${String.fromCharCode(65 + idx)}]</span> <span>${optText}</span>`;
                 btn.onclick = () => handleStage1Answer(idx);
                 optionsDiv.appendChild(btn);
@@ -1082,24 +956,60 @@
                 playSuccess();
                 if (currentQuestionIdx + 1 < STAGE1_QUESTIONS.length) {
                     currentQuestionIdx++;
-                    fb.textContent = '✅ ПРИЙНЯТО! НАСТУПНЕ ПИТАННЯ...';
+                    fb.textContent = '✅ ПРИЙНЯТО!';
                     fb.classList.add('bg-emerald-500/20', 'text-[#00ff88]');
-                    setTimeout(() => {
-                        fb.classList.add('hidden');
-                        renderStage1Question();
-                    }, 500);
+                    setTimeout(() => { fb.classList.add('hidden'); renderStage1Question(); }, 400);
                 } else {
-                    fb.textContent = '✅ ДОПУСК ОТРИМАНО! ПЕРЕХІД ДО SURFACE PRO 4...';
+                    fb.textContent = '✅ ДОПУСК ПІДТВЕРДЖЕНО!';
                     fb.classList.add('bg-emerald-500/20', 'text-[#00ff88]');
-                    setTimeout(() => showScreen(2), 800);
+                    setTimeout(() => goToStage(2), 600);
                 }
             } else {
                 playError();
-                fb.textContent = '❌ ПОМИЛКА! СПРОБУЙ ІНШИЙ ВАРІАНТ.';
+                fb.textContent = '❌ НЕВІРНО! СПРОБУЙ ЩЕ РАЗ.';
                 fb.classList.add('bg-rose-500/20', 'text-rose-300');
             }
         }
 
+        // ЕТАП 2: ВТУЛКА (427)
+        function verifyTubeCode(e) {
+            e.preventDefault();
+            const val = document.getElementById('tubeCodeInput').value.trim().toUpperCase();
+            const fb = document.getElementById('stage2Feedback');
+            fb.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-[#00ff88]');
+
+            if (val === settings.tubeCode.toUpperCase()) {
+                playSuccess();
+                fb.textContent = '✅ КЛЮЧ ВАЛІДОВАНО! ЗАПАМ’ЯТАЙ ЙОГО ДЛЯ АРХІВУ...';
+                fb.classList.add('bg-emerald-500/20', 'text-[#00ff88]');
+                setTimeout(() => goToStage(3), 800);
+            } else {
+                playError();
+                fb.textContent = '❌ НЕВІРНИЙ КОД! ПЕРЕВІР ВТУЛКУ ТУАЛЕТНОГО ПАПЕРУ.';
+                fb.classList.add('bg-rose-500/20', 'text-rose-300');
+            }
+        }
+
+        // ЕТАП 3: МОРЗЕ (BAG)
+        function verifyMorseCode(e) {
+            e.preventDefault();
+            const val = document.getElementById('morseCodeInput').value.trim().toUpperCase();
+            const fb = document.getElementById('stage3Feedback');
+            fb.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-[#00ff88]');
+
+            if (val === settings.morseCode.toUpperCase()) {
+                playSuccess();
+                fb.textContent = '✅ СЛОВО РОЗШИФРОВАНО! ПЕРЕХІД ДО МАТРИЦІ...';
+                fb.classList.add('bg-emerald-500/20', 'text-[#00ff88]');
+                setTimeout(() => goToStage(4), 750);
+            } else {
+                playError();
+                fb.textContent = '❌ НЕВІРНЕ СЛОВО! ПЕРЕВІР АУДІО ТА ТАБЛИЦЮ МОРЗЕ.';
+                fb.classList.add('bg-rose-500/20', 'text-rose-300');
+            }
+        }
+
+        // ЕТАП 4: ТУМБЛЕРИ З ПАЗЛА
         function toggleSwitch(idx) {
             switchesState[idx] = !switchesState[idx];
             playTone(switchesState[idx] ? 740 : 420, 0.06, 'square');
@@ -1107,172 +1017,128 @@
             const label = document.getElementById(`sw-label-${idx}`);
             if (switchesState[idx]) {
                 track.classList.add('active');
-                label.textContent = 'СТАТУС: УВІМКНЕНО (ON)';
-                label.className = 'text-[11px] text-[#00ff88] font-bold';
+                label.textContent = 'ON';
+                label.className = 'text-[9px] text-[#00ff88] font-bold';
             } else {
                 track.classList.remove('active');
-                label.textContent = 'СТАТУС: ВИМКНЕНО (OFF)';
-                label.className = 'text-[11px] text-gray-400';
+                label.textContent = 'OFF';
+                label.className = 'text-[9px] text-gray-400';
             }
         }
 
         function checkSwitches() {
-            const isCorrect = switchesState[0] === true && switchesState[1] === false && switchesState[2] === true && switchesState[3] === true;
-            const fb = document.getElementById('stage2Feedback');
+            const ok = switchesState[0] === true && switchesState[1] === false && switchesState[2] === true && switchesState[3] === true;
+            const fb = document.getElementById('stage4Feedback');
             fb.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-[#00ff88]');
 
-            if (isCorrect) {
+            if (ok) {
                 playSuccess();
-                fb.textContent = '✅ КАНАЛИ СИНХРОНІЗОВАНО! ПЕРЕХІД ДО СПОРЯДЖЕННЯ...';
+                fb.textContent = '✅ СХЕМА ЗІЙШЛАСЯ! ПОШУК РЕТРАНСЛЯТОРА...';
                 fb.classList.add('bg-emerald-500/20', 'text-[#00ff88]');
-                setTimeout(() => showScreen(3), 850);
+                setTimeout(() => goToStage(5), 750);
             } else {
                 playError();
-                fb.textContent = '❌ НЕВІРНА КОНФІГУРАЦІЯ! ПЕРЕВІР СИГНАЛ НА SURFACE PRO 4.';
+                fb.textContent = '❌ НЕВІРНЕ ПОЛОЖЕННЯ! СКЛАДИ ПАЗЛ ДО КІНЦЯ.';
                 fb.classList.add('bg-rose-500/20', 'text-rose-300');
             }
         }
 
-        function scheduleMidTaskAmbush() {
+        // ЕТАП 5: ОБМАНКА + ТРИВОГА 60 СЕК
+        function scheduleRelayAmbush() {
             if (ambushTimeout) clearTimeout(ambushTimeout);
-            const delayMs = (settings.ambushDelaySec || 18) * 1000;
+            const delayMs = (settings.ambushDelaySec || 25) * 1000;
             ambushTimeout = setTimeout(() => {
-                if (currentStage === 3 && !ambushTriggered) {
-                    triggerMidTaskRedAlert();
+                if (currentStage === 5 && !ambushTriggered) {
+                    triggerRedAlert60();
                 }
             }, delayMs);
         }
 
-        function triggerMidTaskRedAlert() {
+        function manualRelayFail() {
+            if (!ambushTriggered) {
+                if (ambushTimeout) clearTimeout(ambushTimeout);
+                triggerRedAlert60();
+            }
+        }
+
+        function triggerRedAlert60() {
             ambushTriggered = true;
             isAlertActive = true;
-            savedNormalSeconds = Math.max(totalSeconds, 18 * 60);
-            totalSeconds = 30;
+            savedNormalSeconds = Math.max(totalSeconds, 15 * 60);
+            totalSeconds = 60; // 60 секунд на те, щоб покласти 500 г на ваги!
             updateTimerDisplay();
 
             document.body.classList.add('alert-mode');
-            document.getElementById('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-[#ff2a55] animate-ping inline-block';
+            document.getElementById('statusDot').className = 'w-2 h-2 rounded-full bg-[#ff2a55] animate-ping inline-block';
             document.getElementById('channelStatusText').textContent = '🚨 ТРИВОГА // ПЕРЕХОПЛЕННЯ!';
             document.getElementById('channelStatusText').className = 'text-rose-400 font-bold tracking-wider';
             document.getElementById('titleAccent').className = 'text-[#ff2a55]';
             document.getElementById('timerSubtitle').textContent = 'ДО ПРИБУТТЯ ГРУПИ';
-            document.getElementById('timerDisplay').className = 'font-orbitron font-black text-xl sm:text-3xl text-[#ff2a55] text-glow-red tracking-widest';
+            document.getElementById('timerDisplay').className = 'font-orbitron font-black text-base sm:text-lg text-[#ff2a55] text-glow-red tracking-widest';
 
-            document.getElementById('fallbackMathBox').classList.add('hidden');
-            document.getElementById('ambushCodeInput').value = '';
             document.getElementById('ambushAlarmModal').classList.remove('hidden');
-
-            playSirenBurst();
+            startContinuousSiren();
         }
 
-        function verifyAmbushJammer(e) {
-            e.preventDefault();
-            const val = document.getElementById('ambushCodeInput').value.trim().toUpperCase();
-            const fb = document.getElementById('ambushFeedback');
-            fb.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-[#00ff88]');
+        function disarmScaleAlarm() {
+            isAlertActive = false;
+            stopContinuousSiren();
+            totalSeconds = savedNormalSeconds;
+            updateTimerDisplay();
 
-            if (val === settings.alertCode.toUpperCase() || val === '78') {
-                isAlertActive = false;
-                totalSeconds = savedNormalSeconds;
-                updateTimerDisplay();
+            document.body.classList.remove('alert-mode');
+            document.getElementById('statusDot').className = 'w-2 h-2 rounded-full bg-[#00ff88] animate-pulse inline-block';
+            document.getElementById('channelStatusText').textContent = 'SECTOR 60169 // NORTH-1';
+            document.getElementById('channelStatusText').className = 'text-amber-400 font-bold tracking-wider';
+            document.getElementById('titleAccent').className = 'text-[#00ff88]';
+            document.getElementById('timerSubtitle').textContent = 'ТАЙМЕР МІСІЇ';
+            document.getElementById('timerDisplay').className = 'font-orbitron font-bold text-base sm:text-lg text-amber-400 text-glow-amber tracking-widest';
 
-                document.body.classList.remove('alert-mode');
-                document.getElementById('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-[#00ff88] animate-pulse inline-block';
-                document.getElementById('channelStatusText').textContent = 'SECTOR 60169 // NORTH-1';
-                document.getElementById('channelStatusText').className = 'text-amber-400 font-bold tracking-wider';
-                document.getElementById('titleAccent').className = 'text-[#00ff88]';
-                document.getElementById('timerSubtitle').textContent = 'ЧАС ДО ЗАЧИСТКИ';
-                document.getElementById('timerDisplay').className = 'font-orbitron font-bold text-lg sm:text-2xl text-amber-400 text-glow-amber tracking-widest';
-
-                playSuccess();
-                fb.textContent = '✅ СИГНАЛ ЗАГЛУШЕНО! ГРУПУ ПЕРЕХОПЛЕННЯ ВІДВЕДЕНО!';
-                fb.classList.add('bg-emerald-500/20', 'text-[#00ff88]');
-                setTimeout(() => {
-                    document.getElementById('ambushAlarmModal').classList.add('hidden');
-                }, 850);
-            } else {
-                playError();
-                fb.textContent = '❌ НЕВІРНИЙ КОД ГЛУШНИКА! ПЕРЕВІР КАРТКУ!';
-                fb.classList.add('bg-rose-500/20', 'text-rose-300');
-            }
+            document.getElementById('ambushAlarmModal').classList.add('hidden');
+            playSuccess();
+            goToStage(6);
         }
 
-        function verifyBackpackCode(e) {
-            e.preventDefault();
-            const val = document.getElementById('backpackInput').value.trim().toUpperCase();
-            const fb = document.getElementById('stage3BoxFeedback');
-            fb.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-[#00ff88]');
-
-            if (val === settings.backpackCode.toUpperCase()) {
-                if (ambushTimeout) clearTimeout(ambushTimeout);
-                playSuccess();
-                fb.textContent = '✅ КОД ПРИЙНЯТО! ВХІДНИЙ ВИКЛИК ВІД NORTH-1...';
-                fb.classList.add('bg-emerald-500/20', 'text-[#00ff88]');
-                setTimeout(() => showScreen(4), 900);
-            } else {
-                playError();
-                fb.textContent = '❌ НЕВІРНИЙ КОД ІЗ РЮКЗАКА!';
-                fb.classList.add('bg-rose-500/20', 'text-rose-300');
-            }
-        }
-
-        function answerCommandCall() {
+        // ЕТАП 7: ДЗВІНОК ВІД NORTH-1 (СВЯТИЙ МИКОЛАЙ)
+        function answerNikolaiCall() {
             stopRingtone();
             playSuccess();
-            document.getElementById('commandIncomingBox').classList.add('hidden');
-            document.getElementById('commandDialogueBox').classList.remove('hidden');
+            document.getElementById('nikolaiIncomingBox').classList.add('hidden');
+            document.getElementById('nikolaiDialogueBox').classList.remove('hidden');
         }
 
-        function advanceCommandChat(step) {
+        function nikolaiReplyFoundBag() {
             playTone(700, 0.08, 'sine');
-            const chat = document.getElementById('commandChatMessages');
-            const btns = document.getElementById('commandReplyBtns');
+            const chat = document.getElementById('nikolaiChatMessages');
+            const btns = document.getElementById('nikolaiActionBtns');
 
-            if (step === 1) {
-                chat.innerHTML += `
-                    <div class="bg-emerald-500/15 border border-[#00ff88]/50 rounded-2xl rounded-tr-none p-2.5 text-white ml-6 text-right">
-                        «Прийнято, NORTH-1! Де шукати компонент?»
-                    </div>
-                    <div class="bg-black/75 border border-emerald-500/35 rounded-2xl rounded-tl-none p-3 text-emerald-100 leading-relaxed">
-                        «Ми залишили для тебе <strong>Квантовий оптичний фільтр</strong>. Без нього фінальний пристрій не запрацює. Але щоб вороги не перехопили ключ, ми заморозили його в <strong>Кріо-камері (морозилці)</strong>!»
-                    </div>
-                `;
-                btns.innerHTML = `
-                    <button onclick="advanceCommandChat(2)" class="spy-btn w-full py-3 px-4 rounded-xl text-xs font-bold text-left cursor-pointer">
-                        🧊 «Уже йду до морозилки! Що робити далі?»
-                    </button>
-                `;
-            } else if (step === 2) {
-                chat.innerHTML += `
-                    <div class="bg-emerald-500/15 border border-[#00ff88]/50 rounded-2xl rounded-tr-none p-2.5 text-white ml-6 text-right">
-                        «Уже йду до морозилки! Що робити далі?»
-                    </div>
-                    <div class="bg-black/75 border border-emerald-500/35 rounded-2xl rounded-tl-none p-3 text-emerald-100 leading-relaxed">
-                        «Розтопи кригу під теплою водою, дістань підказку, знайди цей оптичний фільтр і введи його серійний номер у термінал. Працюй чисто!»
-                    </div>
-                `;
-                btns.classList.add('hidden');
-                document.getElementById('commandFilterTask').classList.remove('hidden');
-            }
-            chat.scrollTop = chat.scrollHeight;
+            chat.innerHTML += `
+                <div class="bg-emerald-500/15 border border-[#00ff88]/50 rounded-xl rounded-tr-none p-2 text-white ml-6 text-right">
+                    «Знайшла рюкзак на холодильнику!»
+                </div>
+                <div class="bg-black/80 border border-rose-500/60 rounded-xl rounded-tl-none p-2.5 text-amber-200">
+                    «<strong>ОБЕРЕЖНО!</strong> Всередині стоять <strong>світлові датчики</strong> — якщо відкриєш на світлі, спрацює самознищення даних! Перевіряй рюкзак <strong>тільки в темряві</strong> і дістань флешку!»
+                </div>
+            `;
+
+            btns.innerHTML = `
+                <button onclick="goToStage(8)" class="spy-btn w-full py-3 rounded-xl font-orbitron font-bold text-xs cursor-pointer">
+                    💾 ЗНАЙШЛА ЯКУСЬ ФЛЕШКУ!
+                </button>
+            `;
         }
 
-        function verifyCommandFilter(e) {
-            e.preventDefault();
-            const val = document.getElementById('commandFilterInput').value.trim().toUpperCase();
-            const fb = document.getElementById('stage4Feedback');
-            fb.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-[#00ff88]');
+        // ЕТАП 8: TOYOTA PRIUS + FM
+        function priusConfirmCar() {
+            playSuccess();
+            document.getElementById('priusStep1').classList.add('hidden');
+            document.getElementById('priusStep2').classList.remove('hidden');
+        }
 
-            if (val === settings.commandFilterCode.toUpperCase()) {
-                playSuccess();
-                fb.textContent = '✅ ОПТИЧНИЙ ФІЛЬТР ВІДКАЛІБРОВАНО! ВИХІД ДО PRIUS...';
-                fb.classList.add('bg-emerald-500/20', 'text-[#00ff88]');
-                setTimeout(() => showScreen(5), 900);
-            } else {
-                playError();
-                fb.textContent = '❌ НЕВІРНИЙ СЕРІЙНИЙ КОД ФІЛЬТРА!';
-                fb.classList.add('bg-rose-500/20', 'text-rose-300');
-            }
+        function priusUsbInserted() {
+            playSuccess();
+            document.getElementById('priusStep2').classList.add('hidden');
+            document.getElementById('priusStep3').classList.remove('hidden');
         }
 
         function updateFrequency(val) {
@@ -1285,119 +1151,117 @@
             playTone(300 + (num - 87.5) * 24, 0.03, 'sine', 0.03);
 
             if (diff <= 0.15) {
-                display.className = 'font-orbitron text-2xl sm:text-3xl font-black text-[#00ff88] text-glow';
+                display.className = 'font-orbitron text-xl font-black text-[#00ff88] text-glow';
                 wave.setAttribute('stroke', '#00ff88');
-                wave.setAttribute('d', 'M 0 30 Q 37.5 18, 75 30 T 150 30 T 225 30 T 300 30');
+                wave.setAttribute('d', 'M 0 20 Q 37.5 10, 75 20 T 150 20 T 225 20 T 300 20');
             } else {
-                display.className = 'font-orbitron text-2xl sm:text-3xl font-black text-amber-400 text-glow-amber';
+                display.className = 'font-orbitron text-xl font-black text-amber-400 text-glow-amber';
                 wave.setAttribute('stroke', '#ffb000');
-                const amp = Math.min(26, 6 + diff * 3);
-                wave.setAttribute('d', `M 0 30 L 30 ${30 - amp} L 60 ${30 + amp} L 95 ${30 - amp * 0.8} L 135 ${30 + amp} L 180 ${30 - amp} L 220 ${30 + amp * 0.7} L 260 ${30 - amp} L 300 30`);
+                const amp = Math.min(18, 4 + diff * 2.5);
+                wave.setAttribute('d', `M 0 20 L 30 ${20 - amp} L 60 ${20 + amp} L 95 ${20 - amp * 0.8} L 135 ${20 + amp} L 180 ${20 - amp} L 220 ${20 + amp * 0.7} L 260 ${20 - amp} L 300 20`);
             }
         }
 
-        function verifyPriusRadio(e) {
-            e.preventDefault();
+        function verifyPriusFreq() {
             const currentFreq = parseFloat(document.getElementById('freqSlider').value);
-            const codeVal = document.getElementById('priusCodeInput').value.trim().toUpperCase();
-            const fb = document.getElementById('stage5Feedback');
+            const fb = document.getElementById('stage8Feedback');
             fb.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-[#00ff88]');
 
-            if (Math.abs(currentFreq - settings.targetFreq) > 0.2) {
-                playError();
-                fb.textContent = `❌ ВИСТАВ ПОВЗУНОК ЧАСТОТИ НА ${settings.targetFreq.toFixed(1)} MHz!`;
-                fb.classList.add('bg-rose-500/20', 'text-rose-300');
-                return;
-            }
-
-            if (codeVal === settings.priusRadioCode.toUpperCase()) {
+            if (Math.abs(currentFreq - settings.targetFreq) <= 0.15) {
                 playSuccess();
-                fb.textContent = '✅ СИГНАЛ ІЗ PRIUS ПРИЙНЯТО! АКТИВАЦІЯ РАДАРА...';
+                fb.textContent = '✅ ЧАСТОТУ ЗАХОПЛЕНО! ВХІДНЕ SMS ВІД NORTH-1...';
                 fb.classList.add('bg-emerald-500/20', 'text-[#00ff88]');
-                setTimeout(() => showScreen(6), 900);
+                setTimeout(() => goToStage(9), 800);
             } else {
                 playError();
-                fb.textContent = '❌ НЕВІРНИЙ КОД ІЗ PRIUS!';
+                fb.textContent = '❌ НЕ ТА ХВИЛЯ! ПОСЛУХАЙ ЧАСТОТУ В PRIUS ЩЕ РАЗ.';
                 fb.classList.add('bg-rose-500/20', 'text-rose-300');
             }
         }
 
-        function selectRadarSector(sectorNum) {
-            const fb = document.getElementById('stage6MapFeedback');
-            fb.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-[#00ff88]');
-
-            if (sectorNum === 4) {
-                playSuccess();
-                fb.textContent = '✅ СЕКТОР 04 ПІДТВЕРДЖЕНО! ВІДКРИТТЯ МОДУЛЯ ЗАМКА...';
-                fb.classList.add('bg-emerald-500/20', 'text-[#00ff88]');
-                setTimeout(() => {
-                    document.getElementById('stage6MapPart').classList.add('hidden');
-                    document.getElementById('stage6LockPart').classList.remove('hidden');
-                }, 700);
-            } else {
-                playError();
-                fb.textContent = '❌ У ЦЬОМУ СЕКТОРІ СИГНАЛУ НЕМАЄ. ПЕРЕВІР ДРУГИЙ ПОВЕРХ!';
-                fb.classList.add('bg-rose-500/20', 'text-rose-300');
-            }
-        }
-
-        function changeDial(idx, delta) {
-            playTone(620, 0.04, 'triangle');
-            dialState[idx] = (dialState[idx] + delta + 10) % 10;
-            document.getElementById(`dial-${idx}`).textContent = dialState[idx];
-        }
-
-        function verifyLockDigits() {
-            const entered = dialState.join('');
-            const fb = document.getElementById('stage6LockFeedback');
-            fb.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-[#00ff88]');
-
-            if (entered === settings.lockCode) {
-                playError();
-                document.getElementById('finalHidingSpotText').textContent = settings.hidingSpot;
-                document.getElementById('stage6LockPart').classList.add('hidden');
-                document.getElementById('stage6FinalRevealPart').classList.remove('hidden');
-            } else {
-                playError();
-                fb.textContent = '❌ КОМБІНАЦІЯ НЕ ПІДХОДИТЬ! ПЕРЕРАХУЙ 3 УМОВИ.';
-                fb.classList.add('bg-rose-500/20', 'text-rose-300');
-            }
-        }
-
+        // ЕТАП 9: ФІНАЛ
         function verifyFinalCode(e) {
             e.preventDefault();
             const val = document.getElementById('finalCodeInput').value.trim().toUpperCase();
-            const fb = document.getElementById('stage6FinalFeedback');
+            const fb = document.getElementById('stage9Feedback');
             fb.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-[#00ff88]');
 
             if (val === settings.finalCode.toUpperCase()) {
                 if (timerInterval) clearInterval(timerInterval);
                 playSuccess();
-                setTimeout(() => playSuccess(), 300);
-                showScreen(7);
+                setTimeout(() => playSuccess(), 250);
+                goToStage(10);
             } else {
                 playError();
-                fb.textContent = '❌ НЕВІРНИЙ ФІНАЛЬНИЙ КОД!';
+                fb.textContent = '❌ НЕВІРНИЙ КОД! ПЕРЕВІР КОРОБКУ ПІД ЛІЖКОМ.';
                 fb.classList.add('bg-rose-500/20', 'text-rose-300');
             }
         }
 
+        // ПІДКАЗКИ «ГЕТЬ НЕ ПОНЯВ» ДЛЯ КОЖНОГО ЕТАПУ
+        function openHelpModal() {
+            let hint = "";
+            if (isAlertActive) {
+                hint = "БЕЗ ПАНІКИ! Біжи на кухню, увімкни кухонні ваги і постав на них будь-що вагою приблизно 500 грамів (наприклад, пачку крупи, цукру або пляшку води на 0.5 л). Як тільки на вагах буде ~500 г — тисни червону кнопку «ГОТОВО»!";
+            } else {
+                switch (currentStage) {
+                    case 0:
+                        hint = "Просто натисни зелену кнопку «ПІДКЛЮЧИТИСЯ ДО КАНАЛУ», щоб розпочати місію.";
+                        break;
+                    case 1:
+                        hint = "Відповідай на питання про себе: тобі виповнюється 26 років, головне правило агента — стелс-режим, а керує операцією Святий Миколай (NORTH-1).";
+                        break;
+                    case 2:
+                        hint = "Зайди в туалет (ванну кімнату) і загляни всередину картонної втулки рулона туалетного паперу — там приклеєний 3-значний код. Введи його в поле.";
+                        break;
+                    case 3:
+                        hint = `Візьми планшет Surface Pro 4, відкрий «Кошик» на робочому столі, віднови видалений архів і розпакуй його паролем ${settings.tubeCode}. Усередині є аудіофайл (азбука Морзе) і таблиця для розшифровки — переклади звук у слово і введи його сюди.`;
+                        break;
+                    case 4:
+                        hint = "У рюкзаку (BAG) лежать 16 нарізаних паперових квадратів. Склади з них цілу схему (зверху зліва ALPHA, справа BETTA, знизу GAMMA і DELTA) і перемкни 4 тумблери на екрані в ті самі положення ON або OFF.";
+                        break;
+                    case 5:
+                        hint = "Оглянь кімнату в пошуках ретранслятора (або натисни кнопку «Ретранслятор не знайдено», якщо обшук затягнувся).";
+                        break;
+                    case 6:
+                        hint = "На своєму iPhone відкрий Налаштування -> Wi-Fi і подивись на назву невідомої мережі — там написано азимут (градуси). Потім відкрий додаток «Компас» на iPhone, стань на кухні, повернися на цей градус і подивись вище рівня очей (на холодильник)!";
+                        break;
+                    case 7:
+                        hint = "Залізь на холодильник, дістань рюкзак, але не відкривай його на яскравому світлі! Зайди в темне місце (наприклад, у ванну без світла чи під ковдру), намацай усередині флешку і натисни «Знайшла якусь флешку».";
+                        break;
+                    case 8:
+                        hint = `Вийди на вулицю до свого Toyota Prius, встав знайдену флешку в USB-порт магнітоли, послухай, яку радіочастоту повторює запис (${settings.targetFreq} MHz), і вистав таку саму цифру повзунком на екрані.`;
+                        break;
+                    case 9:
+                        hint = `1) Забери з підлокітника Prius подарунок від Миколая (захисне скло/аксесуар). 2) Піднімися на 2-й поверх у робочу зону, загляни під ліжко — там лежить коробка. Відкрий її та введи код усередині (або ${settings.finalCode}).`;
+                        break;
+                    default:
+                        hint = "Місію вже виконано! Насолоджуйся новим iPhone 18 Pro Max!";
+                }
+            }
+            document.getElementById('helpModalText').textContent = hint;
+            document.getElementById('helpModal').classList.remove('hidden');
+        }
+
+        function closeHelpModal() {
+            document.getElementById('helpModal').classList.add('hidden');
+        }
+
+        // КОНФЕТТІ
         function launchConfetti() {
             const canvas = document.getElementById('confettiCanvas');
             const ctx = canvas.getContext('2d');
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
-
             const colors = ['#00ff88', '#ffb000', '#ffffff', '#38bdf8'];
-            const pieces = Array.from({ length: 90 }, () => ({
+            const pieces = Array.from({ length: 80 }, () => ({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height - canvas.height,
-                r: Math.random() * 6 + 4,
+                r: Math.random() * 5 + 4,
                 color: colors[Math.floor(Math.random() * colors.length)],
                 vy: Math.random() * 3 + 2,
                 vx: Math.random() * 2 - 1
             }));
-
             let frames = 0;
             function draw() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1409,31 +1273,29 @@
                     if (p.y > canvas.height) p.y = -10;
                 });
                 frames++;
-                if (frames < 280) requestAnimationFrame(draw);
+                if (frames < 260) requestAnimationFrame(draw);
                 else ctx.clearRect(0, 0, canvas.width, canvas.height);
             }
             draw();
         }
 
+        // ADMIN ПАНЕЛЬ
         function saveState() {
-            try { localStorage.setItem('north1_ops18_settings', JSON.stringify(settings)); } catch (e) {}
+            try { localStorage.setItem('north1_nikolai_v1', JSON.stringify(settings)); } catch (e) {}
         }
 
         function loadState() {
             try {
-                const s = localStorage.getItem('north1_ops18_settings');
+                const s = localStorage.getItem('north1_nikolai_v1');
                 if (s) settings = { ...DEFAULT_SETTINGS, ...JSON.parse(s) };
             } catch (e) {}
         }
 
         function openAdminModal() {
+            document.getElementById('adminTubeCode').value = settings.tubeCode;
+            document.getElementById('adminMorseCode').value = settings.morseCode;
             document.getElementById('adminAmbushDelay').value = settings.ambushDelaySec;
-            document.getElementById('adminAlertCode').value = settings.alertCode;
-            document.getElementById('adminBackpackCode').value = settings.backpackCode;
-            document.getElementById('adminFilterCode').value = settings.commandFilterCode;
             document.getElementById('adminFreq').value = settings.targetFreq;
-            document.getElementById('adminPriusCode').value = settings.priusRadioCode;
-            document.getElementById('adminLockCode').value = settings.lockCode;
             document.getElementById('adminHidingSpot').value = settings.hidingSpot;
             document.getElementById('adminFinalCode').value = settings.finalCode;
             document.getElementById('adminModal').classList.remove('hidden');
@@ -1444,13 +1306,10 @@
         }
 
         function saveAdminSettings() {
+            settings.tubeCode = document.getElementById('adminTubeCode').value.trim() || DEFAULT_SETTINGS.tubeCode;
+            settings.morseCode = document.getElementById('adminMorseCode').value.trim() || DEFAULT_SETTINGS.morseCode;
             settings.ambushDelaySec = parseInt(document.getElementById('adminAmbushDelay').value, 10) || DEFAULT_SETTINGS.ambushDelaySec;
-            settings.alertCode = document.getElementById('adminAlertCode').value.trim() || DEFAULT_SETTINGS.alertCode;
-            settings.backpackCode = document.getElementById('adminBackpackCode').value.trim() || DEFAULT_SETTINGS.backpackCode;
-            settings.commandFilterCode = document.getElementById('adminFilterCode').value.trim() || DEFAULT_SETTINGS.commandFilterCode;
             settings.targetFreq = parseFloat(document.getElementById('adminFreq').value) || DEFAULT_SETTINGS.targetFreq;
-            settings.priusRadioCode = document.getElementById('adminPriusCode').value.trim() || DEFAULT_SETTINGS.priusRadioCode;
-            settings.lockCode = document.getElementById('adminLockCode').value.trim() || DEFAULT_SETTINGS.lockCode;
             settings.hidingSpot = document.getElementById('adminHidingSpot').value.trim() || DEFAULT_SETTINGS.hidingSpot;
             settings.finalCode = document.getElementById('adminFinalCode').value.trim() || DEFAULT_SETTINGS.finalCode;
             saveState();
@@ -1460,43 +1319,39 @@
         function resetFullGame() {
             if (timerInterval) clearInterval(timerInterval);
             if (ambushTimeout) clearTimeout(ambushTimeout);
+            stopContinuousSiren();
             stopRingtone();
             isAlertActive = false;
             ambushTriggered = false;
 
             document.body.classList.remove('alert-mode');
             document.getElementById('ambushAlarmModal').classList.add('hidden');
-            document.getElementById('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-[#00ff88] animate-pulse inline-block';
+            document.getElementById('statusDot').className = 'w-2 h-2 rounded-full bg-[#00ff88] animate-pulse inline-block';
             document.getElementById('channelStatusText').textContent = 'SECTOR 60169 // NORTH-1';
             document.getElementById('channelStatusText').className = 'text-amber-400 font-bold tracking-wider';
             document.getElementById('titleAccent').className = 'text-[#00ff88]';
-            document.getElementById('timerSubtitle').textContent = 'ЧАС ДО ЗАЧИСТКИ';
+            document.getElementById('timerSubtitle').textContent = 'ТАЙМЕР МІСІЇ';
             document.getElementById('timerDisplay').textContent = '30:00';
-            document.getElementById('timerDisplay').className = 'font-orbitron font-bold text-lg sm:text-2xl text-amber-400 text-glow-amber tracking-widest';
+            document.getElementById('timerDisplay').className = 'font-orbitron font-bold text-base sm:text-lg text-amber-400 text-glow-amber tracking-widest';
 
             switchesState = [false, false, false, false];
             for (let i = 0; i < 4; i++) {
                 document.getElementById(`sw-${i}`).classList.remove('active');
-                document.getElementById(`sw-label-${i}`).textContent = 'СТАТУС: ВИМКНЕНО (OFF)';
-                document.getElementById(`sw-label-${i}`).className = 'text-[11px] text-gray-400';
+                document.getElementById(`sw-label-${i}`).textContent = 'OFF';
+                document.getElementById(`sw-label-${i}`).className = 'text-[9px] text-gray-400';
             }
 
-            document.getElementById('commandIncomingBox').classList.remove('hidden');
-            document.getElementById('commandDialogueBox').classList.add('hidden');
-            document.getElementById('commandFilterTask').classList.add('hidden');
-            document.getElementById('commandReplyBtns').classList.remove('hidden');
-
-            dialState = [0, 0, 0];
-            for (let i = 0; i < 3; i++) document.getElementById(`dial-${i}`).textContent = '0';
-            document.getElementById('stage6MapPart').classList.remove('hidden');
-            document.getElementById('stage6LockPart').classList.add('hidden');
-            document.getElementById('stage6FinalRevealPart').classList.add('hidden');
-            showScreen(0);
+            document.getElementById('nikolaiIncomingBox').classList.remove('hidden');
+            document.getElementById('nikolaiDialogueBox').classList.add('hidden');
+            document.getElementById('priusStep1').classList.remove('hidden');
+            document.getElementById('priusStep2').classList.add('hidden');
+            document.getElementById('priusStep3').classList.add('hidden');
+            goToStage(0);
         }
 
         window.onload = function() {
             loadState();
-            showScreen(0);
+            goToStage(0);
         };
     </script>
 </body>
