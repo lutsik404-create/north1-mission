@@ -1,6 +1,319 @@
 <!DOCTYPE html>
-<html>
-<body style="background:#000;color:#0f0;font-family:monospace;text-align:center;padding-top:20%">
-<h2>NORTH-1 // ENCRYPTED CHANNEL STANDBY...</h2>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NORTH-1 // SECTOR 60169</title>
+  <style>
+    :root {
+      --bg: #07090b;
+      --panel: #0e1318;
+      --border: #1e2a33;
+      --accent: #00ff88;
+      --danger: #ff3b30;
+      --warn: #ffb800;
+      --text: #e2e8f0;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Courier New', Courier, monospace;
+      min-height: 100vh;
+      padding: 16px;
+      background-image:
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .container { max-width: 520px; margin: 0 auto; }
+    .header {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--danger);
+      border-radius: 50%;
+      margin-right: 6px;
+      box-shadow: 0 0 8px var(--danger);
+      animation: blink 1.2s infinite;
+    }
+    .status-dot.online { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 4px; height: 100%;
+      background: var(--accent);
+    }
+    .card.alert::before { background: var(--danger); }
+    h1 { font-size: 18px; letter-spacing: 1px; margin-bottom: 8px; color: #fff; }
+    h2 { font-size: 14px; color: var(--accent); margin-bottom: 10px; text-transform: uppercase; }
+    p { font-size: 13px; line-height: 1.5; color: #cbd5e1; margin-bottom: 12px; }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: rgba(0, 255, 136, 0.12);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+    .btn:active { background: var(--accent); color: #000; }
+    .btn-danger {
+      background: rgba(255, 59, 48, 0.15);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    video {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #000;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .input-row { display: flex; gap: 8px; margin-top: 10px; }
+    input[type="text"] {
+      flex: 1;
+      background: #050709;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      text-transform: uppercase;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+    .input-row .btn { width: auto; padding: 0 18px; }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Radio Tuner */
+    .tuner-box {
+      background: #050709;
+      border: 1px solid var(--border);
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .freq-display {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--warn);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .freq-display.locked { color: var(--accent); text-shadow: 0 0 10px rgba(0,255,136,0.5); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 11px;
+      background: rgba(0,255,136,0.15);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      margin-bottom: 8px;
+    }
+    .reset-link {
+      display: block;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 24px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div><span class="status-dot" id="netDot"></span><span id="netStatus">CHANNEL: STANDBY</span></div>
+      <div>SECTOR: <strong>60169</strong></div>
+    </div>
+
+    <!-- ЕКРАН 0: АВТОРИЗАЦІЯ -->
+    <div class="card alert" id="screen-auth">
+      <div class="badge">DIRECTIVE N1-60169-01</div>
+      <h1>ВХІД У ЗАХИЩЕНИЙ КАНАЛ</h1>
+      <p>Супутниковий зв'язок нестабільний. Підтвердіть готовність агента для прийому екстреного відео-брифінгу від командування <strong>NORTH-1</strong>.</p>
+      <button class="btn btn-danger" onclick="startMission()">ПІДКЛЮЧИТИСЬ ДО ЕФІРУ</button>
+    </div>
+
+    <!-- ЕКРАН 1: ВІДЕО-ІНТРО -->
+    <div class="card hidden" id="screen-video">
+      <h2>// ЕКСТРЕНЕ ВКЛЮЧЕННЯ: NORTH-1</h2>
+      <video id="introVideo" controls playsinline preload="metadata">
+        <source src="intro.mp4" type="video/mp4" />
+        Ваш браузер не підтримує відтворення відео.
+      </video>
+      <p>Перегляньте брифінг повністю, після чого відкрийте оперативний термінал.</p>
+      <button class="btn" onclick="goToStage(1)">ПЕРЕЙТИ ДО ЗАВДАННЯ 01 &rarr;</button>
+    </div>
+
+    <!-- ЕТАП 1: SURFACE PRO 4 / МОРЗЕ -->
+    <div class="card hidden" id="stage-1">
+      <div class="badge">ЕТАП 01 / 04 // ЦИФРОВИЙ ПЕРЕХОПЛЮВАЧ</div>
+      <h2>ТЕРМІНАЛ SURFACE PRO 4</h2>
+      <p>Знайдіть резервний термінал <strong>Surface Pro 4</strong> у будинку. На робочому столі міститься зашифрований архів та перехоплений аудіосигнал.</p>
+      <p>Розшифруйте код доступу з архіву та введіть його нижче (тестовий код: <strong>60169</strong>):</p>
+      <div class="input-row">
+        <input type="text" id="code-1" placeholder="КОД ДОСТУПУ..." />
+        <button class="btn" onclick="checkCode(1, '60169')">ОК</button>
+      </div>
+      <div class="error-msg" id="err-1">[ПОМИЛКА] НЕВІРНИЙ КЛЮЧ ДЕШИФРУВАННЯ</div>
+    </div>
+
+    <!-- ЕТАП 2: РЮКЗАК / СХОВАНКА -->
+    <div class="card hidden" id="stage-2">
+      <div class="badge">ЕТАП 02 / 04 // ПОШУК СПОРЯДЖЕННЯ</div>
+      <h2>ТАКТИЧНИЙ РЮКЗАК</h2>
+      <p>Доступ підтверджено. Наступна зачіпка знаходиться всередині темного рюкзака в будинку. Перевірте його вміст та знайдіть маркування для виходу на транспорт.</p>
+      <p>Введіть кодове слово з мітки (тестовий код: <strong>PRIUS</strong>):</p>
+      <div class="input-row">
+        <input type="text" id="code-2" placeholder="КОДОВЕ СЛОВО..." />
+        <button class="btn" onclick="checkCode(2, 'PRIUS')">ОК</button>
+      </div>
+      <div class="error-msg" id="err-2">[ПОМИЛКА] МАРКУВАННЯ НЕ РОЗПІЗНАНО</div>
+    </div>
+
+    <!-- ЕТАП 3: TOYOTA PRIUS / ФЛЕШКА -->
+    <div class="card hidden" id="stage-3">
+      <div class="badge">ЕТАП 03 / 04 // ПОЛЬОВИЙ ВИХІД</div>
+      <h2>ОБ'ЄКТ: TOYOTA PRIUS</h2>
+      <p>Вийдіть на парковку до <strong>Toyota Prius</strong>. У салоні (бардачок / центральна консоль) заховано фізичний носій із координатою частоти.</p>
+      <p>Введіть номер частоти з носія (тестовий код: <strong>104.8</strong>):</p>
+      <div class="input-row">
+        <input type="text" id="code-3" placeholder="ЧАСТОТА (МГц)..." />
+        <button class="btn" onclick="checkCode(3, '104.8')">ОК</button>
+      </div>
+      <div class="error-msg" id="err-3">[ПОМИЛКА] НЕКОРЕКТНА ЧАСТОТА</div>
+    </div>
+
+    <!-- ЕТАП 4: FM-ТЮНЕР 104.8 MHz -->
+    <div class="card hidden" id="stage-4">
+      <div class="badge">ЕТАП 04 / 04 // ПЕРЕХОПЛЕННЯ СИГНАЛУ</div>
+      <h2>СКАНЕР ЧАСТОТ NORTH-1</h2>
+      <p>Налаштуйте приймач рівно на частоту <strong>104.8 MHz</strong>, щоб зловити фінальну передачу з координатами спецвантажу.</p>
+      <div class="tuner-box">
+        <div class="freq-display" id="freqVal">98.5 MHz</div>
+        <input type="range" id="freqSlider" min="98.0" max="108.0" step="0.1" value="98.5" oninput="updateFreq(this.value)" />
+      </div>
+      <div id="signalUnlocked" class="hidden">
+        <p style="color: var(--accent);"><strong>[СИГНАЛ ЗАХОПЛЕНО // 104.8 MHz]</strong></p>
+        <p>«Агенте, це Норс-Один. Сектор зачищено. Основний спецвантаж чекає на тебе у фінальній точці: <strong>[ТУТ ВПИШЕМО ТВОЮ ТОЧНУ СХОВАНКУ]</strong>. З Днем народження!»</p>
+      </div>
+    </div>
+
+    <span class="reset-link" onclick="resetMission()">[СКИНУТИ ПРОГРЕС ТЕСТУВАННЯ]</span>
+  </div>
+
+  <script>
+    function hideAll() {
+      ['screen-auth', 'screen-video', 'stage-1', 'stage-2', 'stage-3', 'stage-4'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function setOnline() {
+      document.getElementById('netDot').classList.add('online');
+      document.getElementById('netStatus').textContent = 'CHANNEL: ENCRYPTED // LIVE';
+    }
+
+    function startMission() {
+      hideAll();
+      setOnline();
+      document.getElementById('screen-video').classList.remove('hidden');
+      localStorage.setItem('n1_step', 'video');
+      const vid = document.getElementById('introVideo');
+      vid.play().catch(() => {});
+    }
+
+    function goToStage(num) {
+      hideAll();
+      setOnline();
+      const vid = document.getElementById('introVideo');
+      if (vid) vid.pause();
+      document.getElementById('stage-' + num).classList.remove('hidden');
+      localStorage.setItem('n1_step', 'stage-' + num);
+    }
+
+    function checkCode(stageNum, expected) {
+      const val = document.getElementById('code-' + stageNum).value.trim().toUpperCase();
+      const err = document.getElementById('err-' + stageNum);
+      if (val === expected.toUpperCase()) {
+        err.style.display = 'none';
+        goToStage(stageNum + 1);
+      } else {
+        err.style.display = 'block';
+      }
+    }
+
+    function updateFreq(val) {
+      const display = document.getElementById('freqVal');
+      const unlocked = document.getElementById('signalUnlocked');
+      display.textContent = parseFloat(val).toFixed(1) + ' MHz';
+      if (parseFloat(val).toFixed(1) === '104.8') {
+        display.classList.add('locked');
+        unlocked.classList.remove('hidden');
+      } else {
+        display.classList.remove('locked');
+        unlocked.classList.add('hidden');
+      }
+    }
+
+    function resetMission() {
+      localStorage.removeItem('n1_step');
+      location.reload();
+    }
+
+    // Відновлення стану при перезавантаженні
+    window.onload = () => {
+      const saved = localStorage.getItem('n1_step');
+      if (saved === 'video') {
+        hideAll(); setOnline();
+        document.getElementById('screen-video').classList.remove('hidden');
+      } else if (saved && saved.startsWith('stage-')) {
+        goToStage(parseInt(saved.split('-')[1]));
+      }
+    };
+  </script>
 </body>
 </html>
